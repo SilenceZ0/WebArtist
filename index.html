@@ -99,6 +99,89 @@
         footer { align-items: flex-start; flex-direction: column; gap: 8px; }
       }
       @media (prefers-reduced-motion: reduce) { .category { transition: none; } }
+      /* Terminal de fósforo: carcasa física, pantalla curva y menú de texto. */
+      :root { color: var(--sun); }
+      body {
+        padding: clamp(12px, 3vw, 40px);
+        background: var(--graphite);
+      }
+      body::after { display: none; }
+      .terminal {
+        min-height: calc(100svh - clamp(24px, 6vw, 80px));
+        border: 14px solid var(--black);
+        border-radius: 48px / 32px;
+        background: radial-gradient(ellipse at center, #F5CB5C0D, transparent 75%), var(--black);
+        box-shadow: 0 0 0 2px #CFDBD526, 0 0 0 8px #24242380,
+          inset 0 0 65px 18px #000000B3, 0 16px 35px #00000066;
+        text-shadow: 0 0 5px #F5CB5C80, 0 0 16px #F5CB5C33;
+      }
+      .terminal::before {
+        inset: 0; width: auto; height: auto; border: 0; border-radius: inherit; z-index: 3;
+        background: repeating-linear-gradient(transparent 0 2px, #24242366 2px 4px);
+      }
+      .terminal::after {
+        inset: 0; width: auto; height: auto; border: 0; border-radius: inherit; z-index: 4;
+        background: linear-gradient(125deg, #E8EDDF06, transparent 35%, transparent 70%, #E8EDDF03);
+        box-shadow: inset 0 0 48px #00000099;
+      }
+      header, footer { margin-inline: 24px; padding: 18px 12px; border-color: #F5CB5C40; }
+      .monogram { background: none; border: 1px solid var(--sun); color: var(--sun); font-size: 15px; letter-spacing: 0; padding: 4px 6px; }
+      .muted, .status, footer { color: var(--sun); }
+      .micro { font-size: 10px; letter-spacing: .1em; }
+      main { padding: 36px 36px 48px; }
+      .grid, .side-label, .overline::before, .overline::after, .barcode { display: none; }
+      .content { max-width: 700px; }
+      .overline { color: var(--sun); margin-bottom: 20px; letter-spacing: .22em; }
+      .emblem {
+        width: clamp(110px, 17vw, 180px); height: auto; display: block; margin: 0 auto 22px;
+        color: var(--sun); filter: drop-shadow(0 0 6px #F5CB5C60);
+      }
+      h1 {
+        font-family: "Courier New", monospace; font-weight: 700;
+        font-size: clamp(36px, 6.5vw, 76px); letter-spacing: -.055em;
+        color: var(--sun); text-shadow: 0 0 6px #F5CB5C80, 0 0 24px #F5CB5C40;
+      }
+      h1 span { color: inherit; }
+      .subtitle { color: var(--sun); margin: 15px 0 30px; font-size: 10px; letter-spacing: .16em; }
+      nav { max-width: 510px; margin: auto; }
+      .directory-heading { border-color: #F5CB5C66; padding-bottom: 9px; }
+      .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 18px; margin-top: 12px; }
+      .category {
+        min-height: 0; padding: 11px 6px; border: 0; background: transparent;
+        color: var(--sun); text-shadow: inherit; display: flex; align-items: baseline; gap: 12px;
+        transition: color .15s, background .15s;
+      }
+      .category .number { display: inline; margin: 0; font-size: 0; color: inherit; }
+      .category .number::before { content: "[" counter(section, decimal-leading-zero) "]"; font-size: 12px; }
+      .directory { counter-reset: section; }
+      .category { counter-increment: section; }
+      .category .name { font-size: 13px; letter-spacing: -.025em; }
+      .category .arrow { display: none; }
+      .category:hover, .category:focus-visible {
+        background: var(--sun); color: var(--black); transform: none; text-shadow: none;
+      }
+      .directory-note { max-width: 510px; margin: 18px auto 0; color: var(--grey); font-size: 10px; line-height: 1.7; text-shadow: none; }
+      .directory-note::before { display: none; }
+      .prompt { max-width: 510px; margin: 20px auto 0; text-align: left; font-size: 12px; text-transform: uppercase; }
+      .cursor { display: inline-block; width: 8px; height: 13px; background: var(--sun); vertical-align: -2px; animation: blink 1.2s steps(1) infinite; box-shadow: 0 0 8px #F5CB5C80; }
+      @keyframes blink { 50% { opacity: 0; } }
+      @media (max-width: 760px) {
+        .terminal { min-height: calc(100svh - clamp(24px, 6vw, 80px)); border-width: 8px; border-radius: 28px / 22px; }
+        header, footer { margin-inline: 10px; padding: 15px 8px; }
+        main { padding: 36px 20px; }
+        .micro { font-size: 9px; }
+        .brand { gap: 8px; }
+        .directory { gap: 2px 8px; }
+        .category { gap: 7px; padding-inline: 2px; }
+        .category .name, .category .number::before { font-size: 11px; }
+        .footer-right { display: none; }
+      }
+      @media (max-width: 380px) {
+        main { padding-inline: 12px; }
+        h1 { font-size: 33px; }
+        .directory { grid-template-columns: 1fr; }
+      }
+      @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .category { transition: none; } }
     </style>
   </head>
   <body>
@@ -115,7 +198,24 @@
         <div class="grid" aria-hidden="true"></div>
         <span class="side-label" aria-hidden="true">RR — Creative archive / Index 001</span>
         <div class="content">
-          <p class="micro overline">Interfaz de acceso / 001</p>
+          <p class="micro overline">RR / Terminal de archivo</p>
+          <svg class="emblem" viewBox="0 0 180 150" fill="none" aria-hidden="true">
+            <defs>
+              <pattern id="phosphor" width="4" height="4" patternUnits="userSpaceOnUse">
+                <path d="M0 1H4" stroke="currentColor" stroke-width="2.5"/>
+              </pattern>
+            </defs>
+            <g fill="url(#phosphor)">
+              <path d="M90 4 14 48 48 65 90 40Z"/>
+              <path d="M96 4 166 45 132 64 96 42Z"/>
+              <path d="M12 55 44 73 44 115 12 96Z"/>
+              <path d="M50 76 90 52 90 91 50 115Z"/>
+              <path d="M97 52 128 71 97 90Z"/>
+              <path d="M136 73 168 54 168 97 97 139 97 102Z"/>
+              <path d="M50 123 90 100 90 139Z"/>
+            </g>
+            <path d="M3 35V12H26M154 12H177V35M3 114V140H26M154 140H177V114" stroke="currentColor" opacity=".5"/>
+          </svg>
           <h1>Ruben <span>Ramos</span></h1>
           <p class="subtitle">Mundos · Materia · Imaginación</p>
           <nav aria-label="Categorías del portfolio" aria-describedby="directory-note">
@@ -135,6 +235,7 @@
             </div>
           </nav>
           <p class="directory-note" id="directory-note">Archivo en construcción. Secciones disponibles próximamente.</p>
+          <p class="prompt" aria-hidden="true">&gt; Seleccionar archivo_ <span class="cursor"></span></p>
         </div>
       </main>
       <footer class="micro">
