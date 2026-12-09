@@ -39,3 +39,52 @@ footer a:hover { color: var(--sun); }
 }
 @media (hover: none) { .caption { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .artwork img, .caption { transition: none; } }
+/* Estética terminal de fósforo (como el index). */
+body { background: var(--black); color: var(--sun); font-family: "Courier New", monospace; text-shadow: 0 0 3px #F5CB5C25; }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 10; background: repeating-linear-gradient(transparent 0 3px, #24242318 3px 4px); }
+header, footer { margin-inline: 24px; padding-inline: 4px; border-color: #F5CB5C40; }
+header > a:last-child { color: var(--sun); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+header > a:last-child:hover { background: var(--sun); color: var(--black); text-shadow: none; }
+.brand { font-size: 0; gap: 12px; }
+.brand::before { content: "RR"; font: bold 15px "Courier New", monospace; border: 1px solid var(--sun); padding: 4px 6px; }
+.brand span { color: var(--sun); font-size: 10px; letter-spacing: .1em; }
+.heading { padding-inline: 28px; }
+.heading p { color: var(--sun); letter-spacing: .22em; }
+h1 { color: var(--sun); letter-spacing: .025em; text-shadow: 0 0 6px #F5CB5C80, 0 0 24px #F5CB5C40; }
+h1 span { color: var(--sun); animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.count { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.count::before { content: "[ "; } .count::after { content: " ]"; }
+.notice { color: var(--grey); font-size: 10px; text-shadow: none; }
+.notice::before { content: "> "; color: var(--sun); }
+.gallery { gap: 14px; counter-reset: item; }
+.artwork {
+  counter-increment: item; padding: 6px; border: 1px solid #F5CB5C33; background-color: transparent;
+  background-image: linear-gradient(var(--sun), var(--sun)), linear-gradient(var(--sun), var(--sun)), linear-gradient(var(--sun), var(--sun)), linear-gradient(var(--sun), var(--sun)),
+    linear-gradient(var(--sun), var(--sun)), linear-gradient(var(--sun), var(--sun)), linear-gradient(var(--sun), var(--sun)), linear-gradient(var(--sun), var(--sun));
+  background-repeat: no-repeat;
+  background-size: 12px 2px, 2px 12px, 12px 2px, 2px 12px, 12px 2px, 2px 12px, 12px 2px, 2px 12px;
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  transition: border-color .15s, box-shadow .15s;
+}
+.artwork::after {
+  content: "[" counter(item, decimal-leading-zero) "]"; position: absolute; top: 12px; right: 12px;
+  padding: 3px 5px; background: #242423D9; color: var(--sun); font-size: 10px; letter-spacing: .1em;
+}
+.artwork img { filter: saturate(.8) brightness(.88); transition: transform .35s ease, filter .25s; }
+.artwork:hover, .artwork:focus-visible { border-color: var(--sun); box-shadow: 0 0 14px #F5CB5C30; }
+.artwork:hover img, .artwork:focus-visible img { filter: none; }
+.caption { inset: auto 6px 6px; padding: 10px 12px; background: #242423EB; border-top: 1px solid var(--sun); }
+.caption strong { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--sun); }
+.caption strong::before { content: "> "; }
+.caption small { font-size: 10px; text-shadow: none; }
+.badge { top: 12px; left: 12px; font-size: 9px; letter-spacing: .1em; text-shadow: none; }
+footer { border-top: 1px solid #F5CB5C40; color: var(--sun); letter-spacing: .06em; }
+footer a:hover { background: var(--sun); color: var(--black); text-shadow: none; }
+@media (max-width: 650px) {
+  header, footer { margin-inline: 10px; }
+  .gallery { gap: 8px; }
+  .artwork { padding: 4px; }
+  .caption { inset: auto 4px 4px; padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { h1 span { animation: none; } .artwork { transition: none; } }
