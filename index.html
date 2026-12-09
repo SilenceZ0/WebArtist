@@ -241,6 +241,10 @@
       @media (prefers-reduced-motion: reduce) { .contact, .contact::before, .contact-icon i, .contact-type::after { animation: none; } }
       /* Marco ASCII alrededor del índice, abierto abajo hacia el contacto. */
       .frame { position: relative; max-width: 510px; margin: auto; }
+      .frame::before {
+        content: ""; position: absolute; inset: -20px -30px -8px; z-index: -1; pointer-events: none;
+        background: #242423B8; box-shadow: 0 0 36px 24px #242423B8;
+      }
       .frame-art {
         position: absolute; margin: 0; pointer-events: none; white-space: pre; text-align: left;
         font: 11px/14px "Courier New", monospace; color: var(--sun); text-shadow: 0 0 4px #F5CB5C60;
