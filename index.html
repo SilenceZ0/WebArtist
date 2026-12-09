@@ -206,49 +206,8 @@
         background: repeating-linear-gradient(transparent 0 3px, #24242312 3px 4px);
       }
       .emblem { filter: drop-shadow(0 0 3px #F5CB5C30); }
-      .image-channel {
-        position: absolute; top: 50%; transform: translateY(-50%);
-        width: calc((100% - 760px) / 2); height: min(440px, 68%);
-        overflow: hidden; pointer-events: none; isolation: isolate;
-        mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
-      }
-      .image-channel-left { left: 20px; }
-      .image-channel-right { right: 20px; }
-      .image-channel::after {
-        content: ""; position: absolute; inset: 0; z-index: 1;
-        background: repeating-linear-gradient(transparent 0 3px, #24242335 3px 4px);
-        pointer-events: none;
-      }
-      .image-slide {
-        position: absolute; inset: 0; margin: 0; display: grid; align-items: center;
-        opacity: 0; animation: image-transmission 24s ease-in-out infinite;
-      }
-      .image-slide:nth-child(1) { animation-delay: -2s; }
-      .image-slide:nth-child(2) { animation-delay: -18s; }
-      .image-slide:nth-child(3) { animation-delay: -10s; }
-      .image-channel-right .image-slide:nth-child(1) { animation-delay: -6s; }
-      .image-channel-right .image-slide:nth-child(2) { animation-delay: -22s; }
-      .image-channel-right .image-slide:nth-child(3) { animation-delay: -14s; }
-      .image-slide img {
-        display: block; width: 100%; height: 100%; max-height: 440px; object-fit: contain;
-        filter: saturate(.65) sepia(.18) brightness(.93) drop-shadow(0 0 5px #F5CB5C25);
-        animation: image-phosphor 9s linear infinite;
-      }
-      .image-channel-right img { animation-delay: -3.4s; }
-      @keyframes image-transmission {
-        0% { opacity: 0; transform: translateX(-14%); }
-        5%, 28% { opacity: 1; transform: translateX(0); }
-        33.333%, 100% { opacity: 0; transform: translateX(14%); }
-      }
-      @keyframes image-phosphor {
-        0%, 36%, 38%, 75%, 77%, 100% { filter: saturate(.65) sepia(.18) brightness(.93) drop-shadow(0 0 5px #F5CB5C25); }
-        37%, 76% { filter: saturate(.65) sepia(.18) brightness(.88) drop-shadow(0 0 3px #F5CB5C20); }
-      }
-      @media (max-width: 1100px) { .image-channel { display: none; } }
       @media (prefers-reduced-motion: reduce) {
-        h1, .category .name, .overline, .subtitle, .prompt, .micro,
-        .image-slide, .image-slide img { animation: none; }
-        .image-slide:first-child { opacity: 1; }
+        h1, .category .name, .overline, .subtitle, .prompt, .micro { animation: none; }
       }
     </style>
   </head>
@@ -263,16 +222,6 @@
         <span class="micro status">Sistema online</span>
       </header>
       <main>
-        <div class="image-channel image-channel-left" aria-hidden="true">
-          <figure class="image-slide"><img src="assets/images/ruben-ramos-textures02.jpg" alt="" decoding="async"></figure>
-          <figure class="image-slide"><img src="assets/images/ruben-ramos-tau-minis-rubenramos-01.jpg" alt="" decoding="async"></figure>
-          <figure class="image-slide"><img src="assets/images/ruben-ramos-walls01.jpg" alt="" decoding="async"></figure>
-        </div>
-        <div class="image-channel image-channel-right" aria-hidden="true">
-          <figure class="image-slide"><img src="assets/images/ruben-ramos-2k-03-rubenramos.jpg" alt="" decoding="async"></figure>
-          <figure class="image-slide"><img src="assets/images/ruben-ramos-tec-9-render10-ue4.jpg" alt="" decoding="async"></figure>
-          <figure class="image-slide"><img src="assets/images/ruben-ramos-tremendonormal.jpg" alt="" decoding="async"></figure>
-        </div>
         <div class="grid" aria-hidden="true"></div>
         <span class="side-label" aria-hidden="true">RR — Creative archive / Index 001</span>
         <div class="content">
