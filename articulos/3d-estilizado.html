@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Qué es el 3D estilizado y cómo abordarlo: silueta, proporción, lenguaje de formas, color, shading y luz.">
+  <meta name="theme-color" content="#242423">
+  <title>3D estilizado: exagerar con intención — Rubén Ramos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../environments.css">
+  <link rel="stylesheet" href="../articles.css">
+</head>
+<body>
+  <header><a class="brand" href="../index.html">RR<span>Rubén Ramos</span></a><a href="../articulos.html">↖ Volver a artículos</a></header>
+  <main>
+    <nav class="crumbs" aria-label="Ruta"><a href="../index.html">Inicio</a> / <a href="../articulos.html">Artículos</a> / 001</nav>
+    <div class="article-head">
+      <h1>3D estilizado: exagerar con intención<span>_</span></h1>
+      <p class="lead">El 3D estilizado no es «3D más fácil» ni «3D sin detalle». Es elegir qué contar y exagerarlo hasta que se lea de un vistazo. Aquí repaso cómo lo entiendo y cómo lo trabajo, de la silueta al render.</p>
+      <div class="meta-row"><span><time datetime="2026-12-09">09.12.2026</time></span><span>Lectura · 8 min</span><span>3D estilizado · Proceso · Shading</span></div>
+    </div>
+
+    <div class="article-layout">
+      <aside class="toc" aria-label="Índice del artículo">
+        <p>Índice</p>
+        <ol>
+          <li><a href="#que-es">Qué es el 3D estilizado</a></li>
+          <li><a href="#silueta">Silueta y lenguaje de formas</a></li>
+          <li><a href="#proporcion">Proporción y exageración</a></li>
+          <li><a href="#proceso">Del blockout al modelo final</a></li>
+          <li><a href="#color">Color, textura y shading</a></li>
+          <li><a href="#luz">Luz y composición</a></li>
+          <li><a href="#errores">Errores frecuentes</a></li>
+          <li><a href="#cierre">Para cerrar</a></li>
+        </ol>
+      </aside>
+
+      <article class="prose">
+        <h2 id="que-es">Qué es el 3D estilizado</h2>
+        <p>Llamamos estilizado a cualquier trabajo 3D que se aleja de la reproducción fiel de la realidad para seguir unas <strong>reglas visuales propias</strong>. Puede ser caricaturesco, pictórico, low-poly, cel-shading o algo a medio camino. Lo que lo define no es la falta de detalle, sino que cada decisión responde a una intención.</p>
+        <p>El realismo pregunta «¿cómo es esto?». El estilizado pregunta «¿qué es lo importante de esto y cómo lo hago evidente?».</p>
+
+        <blockquote><p>Estilizar es editar: quitar lo que no cuenta nada y amplificar lo que sí.</p></blockquote>
+
+        <h2 id="silueta">Silueta y lenguaje de formas</h2>
+        <p>Si una pieza no se entiende en negro sobre blanco, no se va a entender con texturas. La silueta es lo primero que lee el ojo, así que es lo primero que hay que resolver.</p>
+        <p>El <strong>lenguaje de formas</strong> asocia geometrías básicas con sensaciones:</p>
+        <ul>
+          <li><strong>Círculos</strong>: amable, blando, seguro.</li>
+          <li><strong>Cuadrados</strong>: estable, pesado, fiable.</li>
+          <li><strong>Triángulos</strong>: dinámico, peligroso, tenso.</li>
+        </ul>
+        <p>Una buena pieza combina las tres con una dominante clara. Un cofre puede ser un bloque cuadrado con remaches redondos y una cerradura afilada: robusto, simpático y con un punto de amenaza.</p>
+
+        <div class="callout">
+          <span class="callout-title">&gt; Prueba rápida</span>
+          <p>Pon el viewport en modo silueta (material plano negro, fondo claro) y gira la cámara. Si en algún ángulo la forma se vuelve confusa, corrígela ahora: después costará el triple.</p>
+        </div>
+
+        <h2 id="proporcion">Proporción y exageración</h2>
+        <p>Exagerar no es deformar al azar. Funciona mejor cuando se piensa en <strong>contraste de tamaños</strong>: grande, mediano y pequeño. Si todo mide parecido, la pieza se vuelve monótona; si hay jerarquía, el ojo sabe dónde mirar.</p>
+        <ul>
+          <li>Engorda lo que define a la pieza: el yunque de un herrero, la copa de un árbol, las manos de un gigante.</li>
+          <li>Adelgaza o reduce lo secundario para que no compita.</li>
+          <li>Rompe la simetría perfecta: una ligera inclinación da vida a cualquier objeto rígido.</li>
+          <li>Bisela mucho más de lo que pide la realidad; los bordes anchos atrapan luz y hacen que todo se lea mejor a distancia.</li>
+        </ul>
+
+        <figure>
+          <img src="../assets/images/enviroments/ruben-ramos-123131.jpg" alt="Escena de entorno de Rubén Ramos" loading="lazy">
+          <figcaption>Entorno propio. La jerarquía de tamaños y la luz guían la lectura de la escena.</figcaption>
+        </figure>
+
+        <h2 id="proceso">Del blockout al modelo final</h2>
+        <p>Mi flujo suele seguir estas fases. No son rígidas, pero saltarse una casi siempre se paga después.</p>
+        <table>
+          <thead><tr><th>Fase</th><th>Objetivo</th><th>Herramientas</th></tr></thead>
+          <tbody>
+            <tr><td>01 · Referencias</td><td>Definir estilo, paleta y nivel de exageración.</td><td>PureRef, moodboard</td></tr>
+            <tr><td>02 · Blockout</td><td>Silueta, proporciones y escala con primitivas.</td><td>Blender, Maya</td></tr>
+            <tr><td>03 · Esculpido</td><td>Formas secundarias y terciarias, sin sobredetallar.</td><td>ZBrush, Blender</td></tr>
+            <tr><td>04 · Retopología y UV</td><td>Malla limpia y espacio de textura bien repartido.</td><td>Blender, RizomUV</td></tr>
+            <tr><td>05 · Texturizado</td><td>Color, gradientes y desgaste con intención.</td><td>Substance Painter</td></tr>
+            <tr><td>06 · Render</td><td>Luz, cámara y presentación.</td><td>Blender, Marmoset, motor de juego</td></tr>
+          </tbody>
+        </table>
+        <h3>El detalle tiene un presupuesto</h3>
+        <p>En estilizado, el detalle se reparte como el dinero: se concentra donde está el foco y se ahorra en el resto. Grietas grandes y pocas mejor que muchas y pequeñas; el ruido fino desaparece en cuanto la cámara se aleja.</p>
+
+        <h2 id="color">Color, textura y shading</h2>
+        <p>Aquí es donde más se nota el estilo. Algunas claves que uso a menudo:</p>
+        <ul>
+          <li><strong>Paleta limitada</strong>: pocos colores, bien elegidos, con un acento que dirige la mirada.</li>
+          <li><strong>Gradientes</strong>: oscurecer la base y aclarar la parte superior de cada forma simula luz ambiente y da volumen sin depender del render.</li>
+          <li><strong>Pintura a mano o PBR estilizado</strong>: el primero lleva la iluminación pintada en la textura; el segundo usa materiales físicos pero con valores y formas exageradas. Ambos valen; mezclarlos sin criterio, no.</li>
+          <li><strong>Desgaste con forma</strong>: los arañazos y bordes gastados deben tener diseño, no ser ruido procedural sin control.</li>
+        </ul>
+        <p>En el shading, técnicas como el <code>toon shading</code>, las rampas de color o los contornos por <code>inverted hull</code> refuerzan el estilo, pero no arreglan una forma débil. Primero forma, luego shader.</p>
+
+        <h2 id="luz">Luz y composición</h2>
+        <p>La luz en estilizado suele ser más <strong>teatral</strong>: una luz principal clara, un relleno de color complementario y una luz de contorno que recorte la silueta. Las sombras pueden tener color propio en lugar de ser grises.</p>
+
+        <figure>
+          <img src="../assets/images/enviroments/ruben-ramos-gkll9d9xcaaldwx.jpg" alt="Segunda escena de entorno de Rubén Ramos" loading="lazy">
+          <figcaption>Entorno propio. Contraste de valores para separar planos.</figcaption>
+        </figure>
+
+        <p>Piensa la escena en tres planos de valor (primer plano, medio y fondo) y asegúrate de que se distinguen incluso en blanco y negro. Si la imagen funciona en grises, el color solo puede mejorarla.</p>
+
+        <h2 id="errores">Errores frecuentes</h2>
+        <ul>
+          <li>Confundir estilizado con «menos trabajo».</li>
+          <li>Exagerar todo por igual: sin jerarquía no hay estilo, solo ruido.</li>
+          <li>Detallar antes de cerrar la silueta.</li>
+          <li>Texturas realistas sobre formas caricaturescas sin una regla que las una.</li>
+          <li>Olvidar la escala: un objeto estilizado también debe sentirse del tamaño correcto.</li>
+        </ul>
+
+        <h2 id="cierre">Para cerrar</h2>
+        <p>El 3D estilizado exige tomar decisiones constantemente, y eso es justo lo que lo hace interesante. Cada pieza es una pequeña tesis sobre qué importa. Mi consejo: elige una regla, aplícala a todo y rómpela solo a propósito.</p>
+        <p>En próximos artículos entraré en detalle en cada fase, empezando por el blockout.</p>
+      </article>
+    </div>
+
+    <nav class="article-nav" aria-label="Navegación entre artículos">
+      <a href="../articulos.html">↖ Todos los artículos</a>
+      <a href="../index.html">Índice de proyectos ↗</a>
+    </nav>
+  </main>
+  <footer><span>© Rubén Ramos · Artículo 001</span><a href="../articulos.html">Artículos ↖</a></footer>
+</body>
+</html>
