@@ -212,14 +212,8 @@
       @media (prefers-reduced-motion: reduce) {
         h1, .category .name, .overline, .subtitle, .prompt, .micro { animation: none; }
       }
-      /* Fondo ASCII animado en los laterales. */
-      .ascii-bg {
-        position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
-        -webkit-mask-image: linear-gradient(90deg, #000 0 24%, transparent 34% 66%, #000 76% 100%);
-        mask-image: linear-gradient(90deg, #000 0 24%, transparent 34% 66%, #000 76% 100%);
-      }
-      @media (max-width: 1100px) { .ascii-bg { opacity: .45; } }
-      @media (max-width: 760px) { .ascii-bg { display: none; } }
+      /* Fondo ASCII: objeto 3D girando detrás del contenido. */
+      .ascii-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     </style>
   </head>
   <body>
@@ -231,8 +225,8 @@
         </div>
         <span class="micro status">Sistema online</span>
       </header>
+      <canvas class="ascii-bg" aria-hidden="true"></canvas>
       <main>
-        <canvas class="ascii-bg" aria-hidden="true"></canvas>
         <div class="grid" aria-hidden="true"></div>
         <span class="side-label" aria-hidden="true">RR — Creative archive / Index 001</span>
         <div class="content">
@@ -283,80 +277,40 @@
     <script>
       (() => {
         const c = document.querySelector('.ascii-bg'); if (!c) return;
-        const ctx = c.getContext('2d');
-        const SUN = '245,203,92', CORAL = '255,114,71', GREY = '207,219,213', FS = 12;
+        const ctx = c.getContext('2d'), FS = 13, ramp = '.,-~:;=!*#$@';
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const hx = n => Array.from({ length: n }, () => '0123456789ABCDEF'[Math.random() * 16 | 0]).join('');
-        let W, H, cw, ch, cols, rows, side, hA, hB, hex = [], bars = [], t = 0, last = 0;
-        const put = (x, y, s, a, col = SUN) => { ctx.fillStyle = `rgba(${col},${a})`; ctx.fillText(s, x * cw, y * ch); };
-        const box = (x, y, w, h, title) => {
-          const edge = '+' + '-'.repeat(w - 2) + '+';
-          put(x, y, edge, .28); put(x, y + h - 1, edge, .28);
-          for (let i = 1; i < h - 1; i++) { put(x, y + i, '|', .28); put(x + w - 1, y + i, '|', .28); }
-          put(x + 2, y, ` ${title} `, .6);
-        };
+        let W, H, cw, ch, cols, rows, t = 0, last = 0;
         function resize() {
           const d = Math.min(devicePixelRatio || 1, 2), r = c.getBoundingClientRect();
           W = r.width; H = r.height; c.width = W * d; c.height = H * d;
           ctx.setTransform(d, 0, 0, d, 0, 0);
           ctx.font = `${FS}px "Courier New", monospace`; ctx.textBaseline = 'top';
-          cw = ctx.measureText('M').width; ch = FS * 1.3;
+          cw = ctx.measureText('M').width; ch = FS * 1.2;
           cols = Math.floor(W / cw); rows = Math.floor(H / ch);
-          side = Math.max(16, Math.floor(cols * .24));
-          hA = Math.floor((rows - 3) * .55); hB = rows - 3 - hA;
-          hex = []; bars = Array.from({ length: side }, () => Math.random());
-        }
-        function hexPanel(x, y, w, h) {
-          box(x, y, w, h, 'MEM.DUMP');
-          hex.push(`${hx(4)}  ${Array.from({ length: 8 }, () => hx(2)).join(' ')}`);
-          while (hex.length > Math.max(0, h - 2)) hex.shift();
-          hex.forEach((l, i) => put(x + 2, y + 1 + i, l.slice(0, w - 4), .18 + .4 * i / h, Math.random() < .004 ? CORAL : SUN));
-        }
-        function wavePanel(x, y, w, h) {
-          box(x, y, w, h, 'SIGNAL');
-          const gw = w - 4, mid = y + h / 2;
-          for (let i = 0; i < gw; i++) {
-            const v = Math.sin(i * .35 + t * .18) * .6 + Math.sin(i * .11 - t * .07) * .4;
-            put(x + 2 + i, Math.round(mid + v * (h / 2 - 2)), '*', .6);
-            put(x + 2 + i, Math.round(mid), '.', .15);
-          }
-          put(x + 2, y + h - 2, `FREQ ${(42 + Math.sin(t * .05) * 3).toFixed(2)} HZ`, .35, GREY);
-        }
-        function torusPanel(x, y, w, h) {
-          box(x, y, w, h, 'OBJ.ROT');
-          const gw = w - 4, gh = h - 2, n = gw * gh, z = new Float32Array(n), o = new Int8Array(n).fill(-1);
-          const A = t * .05, B = t * .025, cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
-          const ky = Math.min(gh * .55, gw * .55 * ch / cw), kx = ky * ch / cw;
-          for (let th = 0; th < 6.28; th += .08) {
-            const ct = Math.cos(th), st = Math.sin(th), hh = ct + 2;
-            for (let ph = 0; ph < 6.28; ph += .03) {
-              const cp = Math.cos(ph), sp = Math.sin(ph), D = 1 / (sp * hh * sA + st * cA + 5), q = sp * hh * cA - st * sA;
-              const px = gw / 2 + kx * D * (cp * hh * cB - q * sB) | 0, py = gh / 2 + ky * D * (cp * hh * sB + q * cB) | 0;
-              const k = px + gw * py, L = 8 * ((st * sA - sp * ct * cA) * cB - sp * ct * sA - st * cA - cp * ct * sB);
-              if (py >= 0 && py < gh && px >= 0 && px < gw && D > z[k]) { z[k] = D; o[k] = L > 0 ? L | 0 : 0; }
-            }
-          }
-          const ramp = '.,-~:;=!*#$@';
-          for (let k = 0; k < n; k++) if (o[k] >= 0) put(x + 2 + k % gw, y + 1 + (k / gw | 0), ramp[o[k]], .2 + o[k] / 16);
-        }
-        function barsPanel(x, y, w, h) {
-          box(x, y, w, h, 'TELEMETRY');
-          const gh = h - 3;
-          for (let i = 0; i < w - 4; i += 2) {
-            bars[i] = Math.min(1, Math.max(.05, bars[i] + (Math.random() - .5) * .12));
-            const b = Math.round(bars[i] * gh);
-            for (let j = 0; j < b; j++) put(x + 2 + i, y + h - 2 - j, j === b - 1 ? '=' : '|', .2 + .35 * j / gh, bars[i] > .88 && j === b - 1 ? CORAL : SUN);
-          }
-          put(x + 2, y + 1, `LOAD ${Math.round(bars[0] * 100)}%  SYNC ${hx(3)}`, .35, GREY);
         }
         function frame(now) {
           if (!reduce) requestAnimationFrame(frame);
           if (now - last < 66) return; last = now; t++;
           ctx.clearRect(0, 0, W, H);
-          if (rows < 12 || cols < 40) return;
-          const w = side - 2, rx = cols - side + 1;
-          hexPanel(1, 1, w, hA); wavePanel(1, hA + 2, w, hB);
-          torusPanel(rx, 1, w, hA); barsPanel(rx, hA + 2, w, hB);
+          if (rows < 8 || cols < 20) return;
+          const n = cols * rows, z = new Float32Array(n), o = new Int8Array(n).fill(-1);
+          const A = t * .04, B = t * .02, cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
+          const ky = Math.min(rows * .62, cols * .62 * cw / ch), kx = ky * ch / cw;
+          const dth = Math.min(.07, 3 / rows), dph = Math.min(.02, 1.2 / cols);
+          for (let th = 0; th < 6.28; th += dth) {
+            const ct = Math.cos(th), st = Math.sin(th), hh = ct + 2;
+            for (let ph = 0; ph < 6.28; ph += dph) {
+              const cp = Math.cos(ph), sp = Math.sin(ph), D = 1 / (sp * hh * sA + st * cA + 5), q = sp * hh * cA - st * sA;
+              const px = cols / 2 + kx * D * (cp * hh * cB - q * sB) | 0, py = rows / 2 + ky * D * (cp * hh * sB + q * cB) | 0;
+              if (py < 0 || py >= rows || px < 0 || px >= cols) continue;
+              const k = px + cols * py;
+              if (D > z[k]) { z[k] = D; const L = 8 * ((st * sA - sp * ct * cA) * cB - sp * ct * sA - st * cA - cp * ct * sB); o[k] = L > 0 ? L | 0 : 0; }
+            }
+          }
+          for (let k = 0; k < n; k++) if (o[k] >= 0) {
+            ctx.fillStyle = `rgba(245,203,92,${.06 + o[k] / 40})`;
+            ctx.fillText(ramp[o[k]], (k % cols) * cw, (k / cols | 0) * ch);
+          }
         }
         new ResizeObserver(() => { resize(); last = 0; if (reduce) frame(1e9); }).observe(c);
         resize(); requestAnimationFrame(frame);
