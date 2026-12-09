@@ -324,7 +324,6 @@
         <div class="footer-right"><span class="barcode" aria-hidden="true"></span></div>
       </footer>
     </div>
-    <script src="assets/models/bust.js"></script>
     <script>
       (() => {
         const c = document.querySelector('.ascii-bg'); if (!c) return;
@@ -339,14 +338,16 @@
           cw = ctx.measureText('M').width; ch = FS * 1.2;
           cols = Math.floor(W / cw); rows = Math.floor(H / ch);
         }
-        const M = window.BUST_MESH;
-        if (!M) return;
-        const dec = b => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Uint16Array(u.buffer); };
-        const qv = dec(M.v), F = dec(M.f), nv = qv.length / 3, P = new Float32Array(qv.length);
-        const lo = [1, 1, 1], hi = [0, 0, 0];
-        for (let i = 0; i < qv.length; i++) { const a = i % 3, v = qv[i] / 65535; P[i] = v; if (v < lo[a]) lo[a] = v; if (v > hi[a]) hi[a] = v; }
-        const Hm = hi[1] - lo[1], mid = [0, 1, 2].map(a => (lo[a] + hi[a]) / 2);
-        for (let i = 0; i < P.length; i++) P[i] = (P[i] - mid[i % 3]) / Hm;
+        // Cubo inclinado (pose fija) que gira sobre el eje vertical.
+        const S = .3, base = [-1, -1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, 1, 1, -1, 1, 1, 1, 1, -1, 1, 1];
+        const F = [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 3, 7, 6, 3, 6, 2, 0, 4, 7, 0, 7, 3, 1, 2, 6, 1, 6, 5];
+        const nv = 8, P = new Float32Array(24), tz = .62, tx = .42;
+        for (let i = 0; i < nv; i++) {
+          let x = base[i * 3] * S, y = base[i * 3 + 1] * S, z = base[i * 3 + 2] * S;
+          [x, y] = [x * Math.cos(tz) - y * Math.sin(tz), x * Math.sin(tz) + y * Math.cos(tz)];
+          [y, z] = [y * Math.cos(tx) - z * Math.sin(tx), y * Math.sin(tx) + z * Math.cos(tx)];
+          P[i * 3] = x; P[i * 3 + 1] = y; P[i * 3 + 2] = z;
+        }
         const X = new Float32Array(nv), Y = new Float32Array(nv), Z = new Float32Array(nv);
         const lx = -.35, ly = .45, lz = .82, ll = Math.hypot(lx, ly, lz);
         function frame(now) {
@@ -355,8 +356,8 @@
           ctx.clearRect(0, 0, W, H);
           if (rows < 8 || cols < 20) return;
           const n = cols * rows, zb = new Float32Array(n).fill(-1e9), o = new Int8Array(n).fill(-1);
-          const ang = t * .025, ca = Math.cos(ang), sa = Math.sin(ang);
-          const ky = rows * .86, kx = ky * ch / cw, cx = cols / 2, cy = rows * .78;
+          const ang = t * .02, ca = Math.cos(ang), sa = Math.sin(ang);
+          const ky = rows * .86, kx = ky * ch / cw, cx = cols / 2, cy = rows / 2;
           for (let i = 0; i < nv; i++) {
             const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], rx = x * ca + z * sa, rz = -x * sa + z * ca;
             X[i] = cx + rx * kx; Y[i] = cy - y * ky; Z[i] = rz;
@@ -370,7 +371,7 @@
             const ux = (bx - ax) / kx, uy = -(by - ay) / ky, uz = Z[b] - Z[a], vx = (dx - ax) / kx, vy = -(dy - ay) / ky, vz = Z[d] - Z[a];
             let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
             const nl = Math.hypot(nx, ny, nz) || 1; if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
-            const L = Math.max(0, (nx * lx + ny * ly + nz * lz) / (nl * ll)), lv = Math.min(11, L * 12 | 0);
+            const L = .22 + .7 * Math.max(0, (nx * lx + ny * ly + nz * lz) / (nl * ll)), lv = Math.min(11, L * 12 | 0);
             const x0 = Math.max(0, Math.floor(Math.min(ax, bx, dx))), x1 = Math.min(cols - 1, Math.ceil(Math.max(ax, bx, dx)));
             const y0 = Math.max(0, Math.floor(Math.min(ay, by, dy))), y1 = Math.min(rows - 1, Math.ceil(Math.max(ay, by, dy)));
             let hit = false;
