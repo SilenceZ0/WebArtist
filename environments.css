@@ -13,7 +13,7 @@ h1 { font: 600 clamp(24px, 3vw, 40px)/1.2 "Orbitron", sans-serif; letter-spacing
 h1 span { color: var(--coral); }
 .count { font: 11px "Courier New", monospace; color: var(--sun); white-space: nowrap; }
 .notice { margin: 0; padding: 0 28px 22px; color: var(--grey); font: 11px/1.6 "Courier New", monospace; }
-.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 0 4px; }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0 28px 48px; }
 .artwork { position: relative; display: block; aspect-ratio: 1; background: var(--graphite); overflow: hidden; }
 .artwork img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
 .caption { position: absolute; inset: auto 0 0; padding: 50px 18px 18px; background: linear-gradient(transparent, #242423F5); opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
@@ -27,7 +27,7 @@ footer a:hover { color: var(--sun); }
 @media (min-width: 1800px) { .gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 1000px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 650px) {
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 16px 32px; }
   header { padding: 18px 16px; }
   .heading { padding: 26px 16px 16px; }
   .notice { padding-inline: 16px; }
