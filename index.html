@@ -182,6 +182,58 @@
         .directory { grid-template-columns: 1fr; }
       }
       @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .category { transition: none; } }
+      /* Pantalla abierta con actividad gráfica confinada a los laterales. */
+      body { padding: 0; background: var(--black); }
+      .terminal {
+        min-height: 100svh; border: 0; border-radius: 0; box-shadow: none;
+      }
+      .terminal::after { box-shadow: none; border-radius: 0; }
+      header, footer { position: relative; z-index: 2; }
+      .content { z-index: 2; }
+      h1, .category .name, .overline, .subtitle, .prompt, .micro {
+        animation: phosphor-glow 8s linear infinite;
+      }
+      .category:nth-child(3n) .name { animation-delay: -2.7s; }
+      .category:nth-child(2n) .name { animation-delay: -5.3s; }
+      @keyframes phosphor-glow {
+        0%, 19%, 21%, 63%, 65%, 100% { text-shadow: 0 0 4px #F5CB5C80, 0 0 12px #F5CB5C40; }
+        20%, 64% { text-shadow: 0 0 3px #F5CB5C60, 0 0 8px #F5CB5C26; }
+        20.5%, 64.5% { text-shadow: 0 0 5px #F5CB5C99, 0 0 15px #F5CB5C40; }
+      }
+      .category:hover .name, .category:focus-visible .name { animation: none; text-shadow: none; }
+      .geometry {
+        position: absolute; top: 20px; bottom: 20px;
+        width: max(0px, calc((100% - 800px) / 2));
+        overflow: hidden; pointer-events: none; color: var(--sun);
+        opacity: .48; contain: paint;
+        mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+      }
+      .geometry-left { left: 16px; }
+      .geometry-right { right: 16px; }
+      .geometry svg { position: absolute; width: 100%; height: 100%; inset: 0; }
+      .geometry .shape {
+        transform-box: fill-box; transform-origin: center;
+        animation: drift 16s ease-in-out infinite;
+      }
+      .geometry .shape:nth-child(2n) { animation-duration: 23s; animation-delay: -9s; }
+      .geometry .shape:nth-child(3n) { animation-duration: 19s; animation-delay: -4s; }
+      .geometry-right .shape { animation-direction: reverse; animation-delay: -7s; }
+      .geometry .signal { animation: signal-distortion 11s linear infinite; }
+      .geometry-right .signal { animation-delay: -5s; }
+      @keyframes drift {
+        0%, 100% { transform: translateY(-7px) rotate(-5deg); }
+        50% { transform: translateY(9px) rotate(7deg); }
+      }
+      @keyframes signal-distortion {
+        0%, 42%, 44%, 78%, 80%, 100% { transform: translateX(0) skewX(0); opacity: .8; }
+        42.5%, 79% { transform: translateX(3px) skewX(2deg); opacity: .5; }
+        43% { transform: translateX(-2px); opacity: .7; }
+      }
+      @media (max-width: 1000px) { .geometry { display: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        h1, .category .name, .overline, .subtitle, .prompt, .micro,
+        .geometry .shape, .geometry .signal { animation: none; }
+      }
     </style>
   </head>
   <body>
@@ -195,6 +247,26 @@
         <span class="micro status">Sistema online</span>
       </header>
       <main>
+        <div class="geometry geometry-left" aria-hidden="true">
+          <svg viewBox="0 0 220 650" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1">
+            <g class="signal">
+              <g class="shape"><path d="m105 42 57 33v66l-57 33-57-33V75Z M48 75l57 33 57-33 M105 108v66"/><circle cx="105" cy="108" r="79" stroke-dasharray="2 12"/></g>
+              <g class="shape"><path d="m40 300 65-95 65 95Z M40 300l65-34 65 34 M105 205v61" stroke="#FF7247"/><path d="M22 320h166M30 328h44" stroke-dasharray="4 5"/></g>
+              <g class="shape"><ellipse cx="110" cy="440" rx="70" ry="25"/><ellipse cx="110" cy="440" rx="70" ry="25" transform="rotate(60 110 440)"/><ellipse cx="110" cy="440" rx="70" ry="25" transform="rotate(120 110 440)"/><circle cx="110" cy="440" r="5" fill="currentColor"/></g>
+              <g class="shape" stroke="#CFDBD5"><path d="m65 565 45-25 45 25-45 26Z M65 577l45 26 45-26 M65 589l45 26 45-26"/><path d="M25 550v-15h15M180 610v15h-15"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="geometry geometry-right" aria-hidden="true">
+          <svg viewBox="0 0 220 650" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1">
+            <g class="signal">
+              <g class="shape"><circle cx="110" cy="100" r="54"/><path d="m110 30 70 70-70 70-70-70Z M30 100h160M110 20v160"/><circle cx="110" cy="100" r="72" stroke-dasharray="18 10"/></g>
+              <g class="shape" stroke="#CFDBD5"><path d="m60 225 90 14-15 90-90-14Z m-15 14 90-14 15 90-90 14Z M45 239l90 90M150 239l-90 90"/></g>
+              <g class="shape" stroke="#FF7247"><path d="m110 375 65 105H45Z m0 125 65-105H45Z"/><circle cx="110" cy="437" r="20"/><path d="M26 437h20m128 0h20"/></g>
+              <g class="shape"><ellipse cx="110" cy="580" rx="75" ry="25" transform="rotate(-25 110 580)"/><circle cx="110" cy="580" r="43" stroke-dasharray="4 6"/><path d="m110 551 25 43H85Z"/></g>
+            </g>
+          </svg>
+        </div>
         <div class="grid" aria-hidden="true"></div>
         <span class="side-label" aria-hidden="true">RR — Creative archive / Index 001</span>
         <div class="content">
