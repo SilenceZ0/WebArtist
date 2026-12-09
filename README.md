@@ -6,11 +6,10 @@ Portfolio personal de artista. Primera versión estática con HTML y CSS, sin de
 
 Abrir `index.html` en el navegador.
 
-## Publicación en Vercel
+## Publicación en GitHub Pages
 
-1. Acceder a Vercel con GitHub.
-2. Importar el repositorio privado `WebArtist`.
-3. Seleccionar el framework **Other**, sin comando de compilación y con la configuración de salida por defecto.
-4. Pulsar **Deploy**.
+Web: https://silencez0.github.io/WebArtist/
+
+El repositorio es público. GitHub Pages publica desde la rama `main`, carpeta raíz `/`.
 
 Los cambios enviados a `main` se publican automáticamente.
