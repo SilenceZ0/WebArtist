@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { text-decoration: none; color: inherit; }
-a:focus-visible { outline: 3px solid var(--sun); outline-offset: -3px; }
+a:focus-visible, .artwork:focus-visible { outline: 3px solid var(--sun); outline-offset: -3px; }
 header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 28px; border-bottom: 1px solid #CFDBD530; }
 header > a:last-child { font: 11px "Courier New", monospace; color: var(--grey); }
 .brand { display: flex; gap: 18px; align-items: center; font: 600 24px "Orbitron", sans-serif; color: var(--sun); }
