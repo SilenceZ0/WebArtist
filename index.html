@@ -214,6 +214,41 @@
       }
       /* Fondo ASCII: objeto 3D girando detrás del contenido. */
       .ascii-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+      /* Contacto: transmisión destacada bajo el índice. */
+      .contact {
+        position: relative; display: flex; align-items: center; gap: 16px; max-width: 380px; margin: 30px auto 0;
+        padding: 9px 12px; gap: 12px; border: 1px solid var(--sun); color: var(--sun); text-decoration: none; text-align: left;
+        overflow: hidden; box-shadow: 0 0 12px #F5CB5C25, inset 0 0 12px #F5CB5C14; animation: contact-pulse 3s ease-in-out infinite;
+        transition: background .15s, color .15s;
+      }
+      .contact::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(90deg, transparent, #F5CB5C33, transparent); transform: translateX(-100%);
+        animation: contact-scan 3.2s ease-in-out infinite;
+      }
+      .contact-icon { font-size: 10px; letter-spacing: .1em; white-space: nowrap; }
+      .contact-icon i { font-style: normal; display: inline-block; animation: blink 1.2s steps(1) infinite; color: var(--coral); }
+      .contact-text { flex: 1; min-width: 0; }
+      .contact-title { display: block; font: 600 12px "Orbitron", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+      .contact-type { display: block; margin-top: 3px; font-size: 10px; color: var(--grey); text-shadow: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .contact-type::after { content: "_"; color: var(--sun); animation: blink 1s steps(1) infinite; }
+      .contact-arrow { font-size: 14px; transition: transform .2s; }
+      .contact:hover, .contact:focus-visible { background: var(--sun); color: var(--black); text-shadow: none; animation: none; }
+      .contact:hover .contact-type, .contact:focus-visible .contact-type, .contact:hover .contact-type::after, .contact:hover .contact-icon i { color: var(--black); }
+      .contact:hover .contact-arrow { transform: translate(3px, -3px); }
+      @keyframes contact-scan { 0%, 35% { transform: translateX(-100%); } 75%, 100% { transform: translateX(100%); } }
+      @keyframes contact-pulse { 50% { box-shadow: 0 0 22px #F5CB5C45, inset 0 0 16px #F5CB5C22; } }
+      @media (prefers-reduced-motion: reduce) { .contact, .contact::before, .contact-icon i, .contact-type::after { animation: none; } }
+      /* Marco ASCII alrededor del índice, abierto abajo hacia el contacto. */
+      .frame { position: relative; max-width: 510px; margin: auto; }
+      .frame-art {
+        position: absolute; margin: 0; pointer-events: none; white-space: pre; text-align: left;
+        font: 11px/14px "Courier New", monospace; color: var(--sun); text-shadow: 0 0 4px #F5CB5C60;
+        opacity: 0; animation: frame-fade 9s ease-in-out infinite;
+      }
+      @keyframes frame-fade { 0%, 100% { opacity: 0; } 40%, 62% { opacity: .75; } }
+      @media (max-width: 620px) { .frame-art { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .frame-art { animation: none; opacity: .5; } }
     </style>
   </head>
   <body>
@@ -249,6 +284,8 @@
             <path d="M3 35V12H26M154 12H177V35M3 114V140H26M154 140H177V114" stroke="currentColor" opacity=".5"/>
           </svg>
           <h1>Rubén <span>Ramos</span></h1>
+          <div class="frame">
+            <pre class="frame-art" aria-hidden="true"></pre>
           <nav aria-label="Categorías del portfolio" aria-describedby="directory-note">
             <div class="micro directory-heading">
               <span>Índice de proyectos</span>
@@ -267,6 +304,15 @@
           </nav>
           <p class="directory-note" id="directory-note">Galerías y artículos disponibles. Productos, próximamente.</p>
           <p class="prompt" aria-hidden="true">&gt; Seleccionar archivo_ <span class="cursor"></span></p>
+          <a class="contact" href="mailto:TU-EMAIL@ejemplo.com?subject=Contacto%20desde%20el%20portfolio" aria-label="Contactar por email con Rubén Ramos">
+            <span class="contact-icon" aria-hidden="true">[ <i>●</i> ]</span>
+            <span class="contact-text">
+              <span class="contact-title">Contact me</span>
+              <span class="contact-type" data-lines="Disponible para encargos y colaboraciones|Freelance · Estudios · Proyectos personales|Escríbeme y hablamos de tu idea">Disponible para encargos y colaboraciones</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+          </div>
         </div>
       </main>
       <footer class="micro">
@@ -314,6 +360,46 @@
         }
         new ResizeObserver(() => { resize(); last = 0; if (reduce) frame(1e9); }).observe(c);
         resize(); requestAnimationFrame(frame);
+      })();
+    </script>
+    <script>
+      (() => {
+        const el = document.querySelector('.contact-type');
+        if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const lines = el.dataset.lines.split('|'); let li = 0, ci = lines[0].length, del = true;
+        const tick = () => {
+          const line = lines[li];
+          ci += del ? -1 : 1; el.textContent = line.slice(0, ci);
+          if (!del && ci === line.length) { del = true; return setTimeout(tick, 2600); }
+          if (del && ci === 0) { del = false; li = (li + 1) % lines.length; }
+          setTimeout(tick, del ? 22 : 45);
+        };
+        setTimeout(tick, 2600);
+      })();
+    </script>
+    <script>
+      (() => {
+        const f = document.querySelector('.frame'), art = f && f.querySelector('.frame-art'), contact = f && f.querySelector('.contact');
+        if (!art || !contact) return;
+        const PX = 30, PT = 20, LH = 14, probe = document.createElement('span');
+        probe.textContent = 'MMMMMMMMMM'; probe.style.cssText = 'position:absolute;visibility:hidden;font:11px "Courier New",monospace';
+        function draw() {
+          f.appendChild(probe); const cw = probe.getBoundingClientRect().width / 10; probe.remove();
+          if (!cw) return;
+          const cols = Math.floor((f.offsetWidth + PX * 2) / cw);
+          const rows = Math.round((contact.offsetTop + contact.offsetHeight / 2 + PT) / LH) + 1;
+          const cl = Math.floor((contact.offsetLeft + PX) / cw) - 2, cr = Math.ceil((contact.offsetLeft + contact.offsetWidth + PX) / cw) + 1;
+          const g = Array.from({ length: rows }, () => Array(cols).fill(' ')), last = rows - 1, R = cols - 1;
+          for (let x = 1; x <= 4; x++) { g[0][x] = '-'; g[0][R - x] = '-'; }
+          for (let y = 1; y < last; y++) g[y][0] = g[y][R] = y % 4 === 0 ? ':' : '|';
+          for (let x = 1; x < cl; x++) g[last][x] = '-';
+          for (let x = cr; x < R; x++) g[last][x] = '-';
+          g[0][0] = g[0][R] = g[last][0] = g[last][R] = '+';
+          art.style.left = `${(f.offsetWidth - cols * cw) / 2}px`; art.style.top = `${-PT}px`;
+          art.textContent = g.map(r => r.join('')).join('\n');
+        }
+        new ResizeObserver(draw).observe(f);
+        if (document.fonts) document.fonts.ready.then(draw);
       })();
     </script>
   </body>
