@@ -3,39 +3,144 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Un nuevo espacio para mi trabajo artístico. Portfolio próximamente.">
-    <meta name="theme-color" content="#161815">
-    <title>Portfolio — Próximamente</title>
+    <meta name="description" content="Ruben Ramos — Portfolio de arte, entornos, assets, materiales y creación 3D.">
+    <meta name="theme-color" content="#242423">
+    <title>Ruben Ramos — Portfolio</title>
     <style>
-      :root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; background: #161815; color: #f0efe7; }
+      :root {
+        color-scheme: dark;
+        --grey: #CFDBD5;
+        --linen: #E8EDDF;
+        --sun: #F5CB5C;
+        --black: #242423;
+        --coral: #FF7247;
+        --graphite: #333533;
+        font-family: "Courier New", monospace;
+        background: var(--black);
+        color: var(--linen);
+      }
       * { box-sizing: border-box; }
-      body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; padding: clamp(24px, 5vw, 72px); }
-      header, footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-      .label { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
-      .status { display: flex; align-items: center; gap: 9px; color: #b7baa9; }
-      .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #d3ef9a; }
-      main { flex: 1; display: grid; align-content: center; padding: 80px 0; max-width: 1200px; }
-      .eyebrow { color: #d3ef9a; margin: 0 0 28px; }
-      h1 { margin: 0; font-size: clamp(56px, 10vw, 144px); line-height: .96; letter-spacing: -.065em; font-weight: 500; }
-      h1 span { color: #d3ef9a; }
-      .intro { max-width: 410px; margin: 32px 0 0; color: #b7baa9; font-size: 17px; line-height: 1.7; }
-      footer { border-top: 1px solid #3a3d34; padding-top: 22px; color: #b7baa9; font-size: 12px; }
-      @media (max-width: 480px) { header, footer { align-items: flex-start; flex-direction: column; } main { padding: 64px 0; } }
+      body { margin: 0; min-height: 100svh; padding: 22px; }
+      body::after {
+        content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+        background: repeating-linear-gradient(transparent 0 3px, #24242326 3px 4px);
+      }
+      .terminal {
+        min-height: calc(100svh - 44px); border: 1px solid var(--graphite);
+        display: flex; flex-direction: column; position: relative; overflow: hidden;
+        background: radial-gradient(ellipse at 50% 45%, #CFDBD508, transparent 65%);
+      }
+      .terminal::before, .terminal::after {
+        content: ""; position: absolute; width: 44px; height: 44px; pointer-events: none;
+        border-color: var(--coral); border-style: solid;
+      }
+      .terminal::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+      .terminal::after { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+      header, footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 30px; }
+      header { border-bottom: 1px solid var(--graphite); }
+      .micro { font-size: 10px; line-height: 1.6; letter-spacing: .15em; text-transform: uppercase; }
+      .brand { display: flex; align-items: center; gap: 14px; }
+      .monogram { background: var(--coral); color: var(--black); padding: 7px 10px; font-size: 21px; font-weight: bold; letter-spacing: -.12em; }
+      .muted { color: var(--grey); }
+      .status { color: var(--sun); display: flex; align-items: center; gap: 9px; }
+      .status::before { content: ""; width: 6px; height: 6px; background: var(--sun); }
+      main { flex: 1; display: grid; align-content: center; position: relative; padding: 90px 56px; }
+      .grid {
+        position: absolute; inset: 0; pointer-events: none; opacity: .25;
+        background-image: linear-gradient(var(--graphite) 1px, transparent 1px), linear-gradient(90deg, var(--graphite) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(ellipse, black, transparent 72%);
+      }
+      .content { width: 100%; max-width: 1040px; margin: auto; position: relative; text-align: center; }
+      .overline { display: flex; justify-content: center; align-items: center; gap: 16px; color: var(--coral); margin: 0 0 28px; }
+      .overline::before, .overline::after { content: ""; width: 48px; height: 1px; background: var(--coral); }
+      h1 {
+        font-family: Impact, "Arial Narrow", sans-serif; font-size: clamp(62px, 10.4vw, 150px);
+        font-weight: 400; line-height: .95; letter-spacing: .015em; text-transform: uppercase; margin: 0;
+        text-shadow: 3px 3px 0 var(--black), 4px 4px 0 #CFDBD540;
+      }
+      h1 span { color: var(--coral); }
+      .subtitle { margin: 26px 0 52px; color: var(--grey); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; line-height: 1.8; }
+      .directory-heading { display: flex; justify-content: space-between; gap: 12px; text-align: left; padding-bottom: 12px; border-bottom: 1px solid var(--grey); }
+      .directory-heading span:first-child { color: var(--sun); }
+      .directory { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+      .category {
+        font: inherit; color: var(--linen); background: var(--black); border: 1px solid #CFDBD540;
+        padding: 18px 16px; min-height: 91px; text-align: left; position: relative;
+        cursor: default; transition: background .18s, border-color .18s, transform .18s;
+      }
+      .category .number { display: block; color: var(--grey); font-size: 10px; margin-bottom: 16px; }
+      .category .name { font-size: 12px; letter-spacing: .045em; text-transform: uppercase; }
+      .category .arrow { position: absolute; top: 15px; right: 15px; color: var(--coral); }
+      .category:hover, .category:focus-visible { background: var(--graphite); border-color: var(--sun); transform: translateY(-2px); }
+      .category:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+      .directory-note { margin: 16px 0 0; text-align: left; font-size: 10px; color: var(--grey); letter-spacing: .06em; }
+      .directory-note::before { content: "■"; color: var(--coral); margin-right: 8px; }
+      .side-label { position: absolute; left: 18px; top: 50%; writing-mode: vertical-rl; transform: rotate(180deg); color: var(--grey); font-size: 9px; letter-spacing: .2em; }
+      footer { border-top: 1px solid var(--graphite); color: var(--grey); }
+      .footer-right { display: flex; align-items: center; gap: 18px; }
+      .barcode { width: 70px; height: 20px; background: repeating-linear-gradient(90deg, var(--grey) 0 2px, transparent 2px 4px, var(--grey) 4px 5px, transparent 5px 8px); }
+      @media (min-width: 1600px) { h1 { font-size: 150px; } }
+      @media (max-width: 760px) {
+        body { padding: 12px; }
+        .terminal { min-height: calc(100svh - 24px); }
+        header, footer { padding: 18px; }
+        main { padding: 64px 24px; }
+        .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .side-label { display: none; }
+        .subtitle { margin-bottom: 36px; letter-spacing: .16em; }
+        .header-detail, .barcode { display: none; }
+      }
+      @media (max-width: 380px) {
+        main { padding-inline: 14px; }
+        h1 { font-size: 52px; }
+        .category { padding: 15px 10px; }
+        .category .name { font-size: 11px; }
+        footer { align-items: flex-start; flex-direction: column; gap: 8px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .category { transition: none; } }
     </style>
   </head>
   <body>
-    <header>
-      <span class="label">Portfolio / Artista</span>
-      <span class="label status">En construcción</span>
-    </header>
-    <main>
-      <p class="label eyebrow">Un espacio para crear</p>
-      <h1>Todo empieza<br>con una <span>idea.</span></h1>
-      <p class="intro">Estoy preparando un nuevo espacio para compartir mi trabajo, mis proyectos y mi universo creativo.</p>
-    </main>
-    <footer>
-      <span>Arte, exploración y proceso.</span>
-      <span>Próximamente</span>
-    </footer>
+    <div class="terminal">
+      <header>
+        <div class="brand">
+          <span class="monogram" aria-hidden="true">RR</span>
+          <span class="micro">Archivo creativo<br><span class="muted">Portfolio / Vol. 01</span></span>
+        </div>
+        <span class="micro muted header-detail">Arte digital & objetos físicos</span>
+        <span class="micro status">Sistema online</span>
+      </header>
+      <main>
+        <div class="grid" aria-hidden="true"></div>
+        <span class="side-label" aria-hidden="true">RR — Creative archive / Index 001</span>
+        <div class="content">
+          <p class="micro overline">Interfaz de acceso / 001</p>
+          <h1>Ruben <span>Ramos</span></h1>
+          <p class="subtitle">Mundos · Materia · Imaginación</p>
+          <nav aria-label="Categorías del portfolio" aria-describedby="directory-note">
+            <div class="micro directory-heading">
+              <span>Índice de proyectos</span>
+              <span class="muted">08 / Secciones</span>
+            </div>
+            <div class="directory">
+              <button class="category" type="button" aria-disabled="true"><span class="number">01 / ENV</span><span class="name">Environments</span><span class="arrow" aria-hidden="true">↗</span></button>
+              <button class="category" type="button" aria-disabled="true"><span class="number">02 / AST</span><span class="name">Assets</span><span class="arrow" aria-hidden="true">↗</span></button>
+              <button class="category" type="button" aria-disabled="true"><span class="number">03 / MAT</span><span class="name">Materials</span><span class="arrow" aria-hidden="true">↗</span></button>
+              <button class="category" type="button" aria-disabled="true"><span class="number">04 / CHR</span><span class="name">Personajes</span><span class="arrow" aria-hidden="true">↗</span></button>
+              <button class="category" type="button" aria-disabled="true"><span class="number">05 / TXT</span><span class="name">Artículos</span><span class="arrow" aria-hidden="true">↗</span></button>
+              <button class="category" type="button" aria-disabled="true"><span class="number">06 / PRD</span><span class="name">Productos</span><span class="arrow" aria-hidden="true">↗</span></button>
+              <button class="category" type="button" aria-disabled="true"><span class="number">07 / MIN</span><span class="name">Minis</span><span class="arrow" aria-hidden="true">↗</span></button>
+              <button class="category" type="button" aria-disabled="true"><span class="number">08 / 3DP</span><span class="name">Impresión 3D</span><span class="arrow" aria-hidden="true">↗</span></button>
+            </div>
+          </nav>
+          <p class="directory-note" id="directory-note">Archivo en construcción. Secciones disponibles próximamente.</p>
+        </div>
+      </main>
+      <footer class="micro">
+        <span>© Ruben Ramos <span aria-hidden="true">/</span> Portfolio personal</span>
+        <div class="footer-right"><span>Fin de transmisión <span style="color: var(--coral)" aria-hidden="true">■</span></span><span class="barcode" aria-hidden="true"></span></div>
+      </footer>
+    </div>
   </body>
 </html>
