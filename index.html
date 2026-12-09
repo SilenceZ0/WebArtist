@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Un nuevo espacio para mi trabajo artístico. Portfolio próximamente.">
+    <meta name="theme-color" content="#161815">
+    <title>Portfolio — Próximamente</title>
+    <style>
+      :root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; background: #161815; color: #f0efe7; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; padding: clamp(24px, 5vw, 72px); }
+      header, footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+      .label { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+      .status { display: flex; align-items: center; gap: 9px; color: #b7baa9; }
+      .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #d3ef9a; }
+      main { flex: 1; display: grid; align-content: center; padding: 80px 0; max-width: 1200px; }
+      .eyebrow { color: #d3ef9a; margin: 0 0 28px; }
+      h1 { margin: 0; font-size: clamp(56px, 10vw, 144px); line-height: .96; letter-spacing: -.065em; font-weight: 500; }
+      h1 span { color: #d3ef9a; }
+      .intro { max-width: 410px; margin: 32px 0 0; color: #b7baa9; font-size: 17px; line-height: 1.7; }
+      footer { border-top: 1px solid #3a3d34; padding-top: 22px; color: #b7baa9; font-size: 12px; }
+      @media (max-width: 480px) { header, footer { align-items: flex-start; flex-direction: column; } main { padding: 64px 0; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="label">Portfolio / Artista</span>
+      <span class="label status">En construcción</span>
+    </header>
+    <main>
+      <p class="label eyebrow">Un espacio para crear</p>
+      <h1>Todo empieza<br>con una <span>idea.</span></h1>
+      <p class="intro">Estoy preparando un nuevo espacio para compartir mi trabajo, mis proyectos y mi universo creativo.</p>
+    </main>
+    <footer>
+      <span>Arte, exploración y proceso.</span>
+      <span>Próximamente</span>
+    </footer>
+  </body>
+</html>
