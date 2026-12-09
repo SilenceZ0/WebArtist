@@ -8,318 +8,108 @@
     <title>Ruben Ramos — Portfolio</title>
     <style>
       :root {
-        color-scheme: dark;
         --grey: #CFDBD5;
         --linen: #E8EDDF;
         --sun: #F5CB5C;
         --black: #242423;
         --coral: #FF7247;
         --graphite: #333533;
+        color-scheme: dark;
         font-family: "Courier New", monospace;
-        background: var(--black);
         color: var(--linen);
+        background: var(--black);
       }
       * { box-sizing: border-box; }
-      body { margin: 0; min-height: 100svh; padding: 22px; }
-      body::after {
-        content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
-        background: repeating-linear-gradient(transparent 0 3px, #24242326 3px 4px);
+      body { margin: 0; }
+      ::selection { background: var(--coral); color: var(--black); }
+      .micro { font-size: 11px; font-weight: bold; line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; }
+      header { display: flex; justify-content: space-between; align-items: stretch; border-bottom: 2px solid var(--black); background: var(--linen); color: var(--black); }
+      .brand { display: flex; align-items: center; gap: 18px; }
+      .stamp { display: grid; place-items: center; align-self: stretch; padding: 18px 24px; background: var(--coral); border-right: 2px solid var(--black); font: 900 28px Arial, sans-serif; letter-spacing: -.08em; }
+      .header-note { padding: 18px 24px; border-left: 2px solid var(--black); display: flex; align-items: center; gap: 10px; }
+      .header-note::before { content: ""; width: 8px; height: 8px; background: var(--black); }
+      .hero { background: var(--sun); color: var(--black); padding: 24px 3vw 0; overflow: hidden; }
+      .hero-meta { display: flex; justify-content: space-between; gap: 20px; }
+      h1 { font-family: Arial, Helvetica, sans-serif; font-size: clamp(68px, 14.8vw, 260px); line-height: .87; letter-spacing: -.085em; font-weight: 900; text-transform: uppercase; margin: 40px 0 34px; }
+      h1 span { display: block; }
+      h1 span:last-child { text-align: right; }
+      .hero-bottom { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--black); }
+      .hero-bottom p { margin: 0; padding: 17px 0; }
+      .hero-bottom p:last-child { text-align: right; }
+      .index { display: grid; grid-template-columns: 1fr 3fr; border-top: 2px solid var(--black); }
+      .index-intro { padding: 30px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 44px; border-right: 2px solid var(--black); background: var(--coral); color: var(--black); }
+      h2 { font: 900 clamp(28px, 3vw, 48px)/.95 Arial, sans-serif; letter-spacing: -.055em; text-transform: uppercase; margin: 15px 0 0; }
+      .index-intro p { margin: 12px 0 0; max-width: 220px; }
+      .big-arrow { font: 80px/1 Arial, sans-serif; }
+      .directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--linen); }
+      .category { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 100px; padding: 22px 24px; border: 0; border-radius: 0; background: var(--black); color: var(--linen); text-align: left; cursor: default; }
+      .number { align-self: flex-start; font: 11px/1.5 "Courier New", monospace; color: var(--sun); }
+      .name { font: 700 clamp(18px, 2.2vw, 34px)/1 Arial, sans-serif; letter-spacing: -.05em; text-transform: uppercase; }
+      .arrow { margin-left: auto; font-size: 24px; color: var(--grey); }
+      .category:hover, .category:focus-visible { background: var(--linen); color: var(--black); }
+      .category:hover .number, .category:hover .arrow,
+      .category:focus-visible .number, .category:focus-visible .arrow { color: var(--black); }
+      .category:focus-visible { outline: 3px solid var(--coral); outline-offset: -6px; }
+      .ticker { display: flex; justify-content: space-between; gap: 24px; padding: 17px 24px; background: var(--grey); color: var(--black); border-top: 2px solid var(--black); border-bottom: 2px solid var(--black); }
+      footer { padding: 25px 24px; display: flex; justify-content: space-between; gap: 24px; color: var(--grey); background: var(--graphite); }
+      .terminal-note { color: var(--sun); text-shadow: 0 0 3px #F5CB5C30; }
+      @media (min-width: 1800px) { .hero { padding-inline: max(3vw, calc((100vw - 1700px) / 2)); } }
+      @media (max-width: 800px) {
+        .index { grid-template-columns: 1fr; }
+        .index-intro { flex-direction: row; align-items: end; gap: 20px; border-right: 0; border-bottom: 2px solid var(--black); padding: 22px; }
+        .index-intro p { max-width: 260px; }
+        .big-arrow { display: none; }
+        .category { min-height: 90px; padding: 18px; gap: 12px; }
+        .name { font-size: clamp(17px, 3vw, 26px); }
+        .hero { padding-inline: 20px; }
+        h1 { font-size: 16vw; margin-block: 35px; }
       }
-      .terminal {
-        min-height: calc(100svh - 44px); border: 1px solid var(--graphite);
-        display: flex; flex-direction: column; position: relative; overflow: hidden;
-        background: radial-gradient(ellipse at 50% 45%, #CFDBD508, transparent 65%);
-      }
-      .terminal::before, .terminal::after {
-        content: ""; position: absolute; width: 44px; height: 44px; pointer-events: none;
-        border-color: var(--coral); border-style: solid;
-      }
-      .terminal::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
-      .terminal::after { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
-      header, footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 30px; }
-      header { border-bottom: 1px solid var(--graphite); }
-      .micro { font-size: 10px; line-height: 1.6; letter-spacing: .15em; text-transform: uppercase; }
-      .brand { display: flex; align-items: center; gap: 14px; }
-      .monogram { background: var(--coral); color: var(--black); padding: 7px 10px; font-size: 21px; font-weight: bold; letter-spacing: -.12em; }
-      .muted { color: var(--grey); }
-      .status { color: var(--sun); display: flex; align-items: center; gap: 9px; }
-      .status::before { content: ""; width: 6px; height: 6px; background: var(--sun); }
-      main { flex: 1; display: grid; align-content: center; position: relative; padding: 90px 56px; }
-      .grid {
-        position: absolute; inset: 0; pointer-events: none; opacity: .25;
-        background-image: linear-gradient(var(--graphite) 1px, transparent 1px), linear-gradient(90deg, var(--graphite) 1px, transparent 1px);
-        background-size: 72px 72px;
-        mask-image: radial-gradient(ellipse, black, transparent 72%);
-      }
-      .content { width: 100%; max-width: 1040px; margin: auto; position: relative; text-align: center; }
-      .overline { display: flex; justify-content: center; align-items: center; gap: 16px; color: var(--coral); margin: 0 0 28px; }
-      .overline::before, .overline::after { content: ""; width: 48px; height: 1px; background: var(--coral); }
-      h1 {
-        font-family: Impact, "Arial Narrow", sans-serif; font-size: clamp(62px, 10.4vw, 150px);
-        font-weight: 400; line-height: .95; letter-spacing: .015em; text-transform: uppercase; margin: 0;
-        text-shadow: 3px 3px 0 var(--black), 4px 4px 0 #CFDBD540;
-      }
-      h1 span { color: var(--coral); }
-      .subtitle { margin: 26px 0 52px; color: var(--grey); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; line-height: 1.8; }
-      .directory-heading { display: flex; justify-content: space-between; gap: 12px; text-align: left; padding-bottom: 12px; border-bottom: 1px solid var(--grey); }
-      .directory-heading span:first-child { color: var(--sun); }
-      .directory { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-      .category {
-        font: inherit; color: var(--linen); background: var(--black); border: 1px solid #CFDBD540;
-        padding: 18px 16px; min-height: 91px; text-align: left; position: relative;
-        cursor: default; transition: background .18s, border-color .18s, transform .18s;
-      }
-      .category .number { display: block; color: var(--grey); font-size: 10px; margin-bottom: 16px; }
-      .category .name { font-size: 12px; letter-spacing: .045em; text-transform: uppercase; }
-      .category .arrow { position: absolute; top: 15px; right: 15px; color: var(--coral); }
-      .category:hover, .category:focus-visible { background: var(--graphite); border-color: var(--sun); transform: translateY(-2px); }
-      .category:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
-      .directory-note { margin: 16px 0 0; text-align: left; font-size: 10px; color: var(--grey); letter-spacing: .06em; }
-      .directory-note::before { content: "■"; color: var(--coral); margin-right: 8px; }
-      .side-label { position: absolute; left: 18px; top: 50%; writing-mode: vertical-rl; transform: rotate(180deg); color: var(--grey); font-size: 9px; letter-spacing: .2em; }
-      footer { border-top: 1px solid var(--graphite); color: var(--grey); }
-      .footer-right { display: flex; align-items: center; gap: 18px; }
-      .barcode { width: 70px; height: 20px; background: repeating-linear-gradient(90deg, var(--grey) 0 2px, transparent 2px 4px, var(--grey) 4px 5px, transparent 5px 8px); }
-      @media (min-width: 1600px) { h1 { font-size: 150px; } }
-      @media (max-width: 760px) {
-        body { padding: 12px; }
-        .terminal { min-height: calc(100svh - 24px); }
-        header, footer { padding: 18px; }
-        main { padding: 64px 24px; }
-        .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .side-label { display: none; }
-        .subtitle { margin-bottom: 36px; letter-spacing: .16em; }
-        .header-detail, .barcode { display: none; }
-      }
-      @media (max-width: 380px) {
-        main { padding-inline: 14px; }
-        h1 { font-size: 52px; }
-        .category { padding: 15px 10px; }
-        .category .name { font-size: 11px; }
-        footer { align-items: flex-start; flex-direction: column; gap: 8px; }
-      }
-      @media (prefers-reduced-motion: reduce) { .category { transition: none; } }
-      /* Terminal de fósforo: carcasa física, pantalla curva y menú de texto. */
-      :root { color: var(--sun); }
-      body {
-        padding: clamp(12px, 3vw, 40px);
-        background: var(--graphite);
-      }
-      body::after { display: none; }
-      .terminal {
-        min-height: calc(100svh - clamp(24px, 6vw, 80px));
-        border: 14px solid var(--black);
-        border-radius: 48px / 32px;
-        background: radial-gradient(ellipse at center, #F5CB5C0D, transparent 75%), var(--black);
-        box-shadow: 0 0 0 2px #CFDBD526, 0 0 0 8px #24242380,
-          inset 0 0 65px 18px #000000B3, 0 16px 35px #00000066;
-        text-shadow: 0 0 5px #F5CB5C80, 0 0 16px #F5CB5C33;
-      }
-      .terminal::before {
-        inset: 0; width: auto; height: auto; border: 0; border-radius: inherit; z-index: 3;
-        background: repeating-linear-gradient(transparent 0 2px, #24242366 2px 4px);
-      }
-      .terminal::after {
-        inset: 0; width: auto; height: auto; border: 0; border-radius: inherit; z-index: 4;
-        background: linear-gradient(125deg, #E8EDDF06, transparent 35%, transparent 70%, #E8EDDF03);
-        box-shadow: inset 0 0 48px #00000099;
-      }
-      header, footer { margin-inline: 24px; padding: 18px 12px; border-color: #F5CB5C40; }
-      .monogram { background: none; border: 1px solid var(--sun); color: var(--sun); font-size: 15px; letter-spacing: 0; padding: 4px 6px; }
-      .muted, .status, footer { color: var(--sun); }
-      .micro { font-size: 10px; letter-spacing: .1em; }
-      main { padding: 36px 36px 48px; }
-      .grid, .side-label, .overline::before, .overline::after, .barcode { display: none; }
-      .content { max-width: 700px; }
-      .overline { color: var(--sun); margin-bottom: 20px; letter-spacing: .22em; }
-      .emblem {
-        width: clamp(110px, 17vw, 180px); height: auto; display: block; margin: 0 auto 22px;
-        color: var(--sun); filter: drop-shadow(0 0 6px #F5CB5C60);
-      }
-      h1 {
-        font-family: "Courier New", monospace; font-weight: 700;
-        font-size: clamp(36px, 6.5vw, 76px); letter-spacing: -.055em;
-        color: var(--sun); text-shadow: 0 0 6px #F5CB5C80, 0 0 24px #F5CB5C40;
-      }
-      h1 span { color: inherit; }
-      .subtitle { color: var(--sun); margin: 15px 0 30px; font-size: 10px; letter-spacing: .16em; }
-      nav { max-width: 510px; margin: auto; }
-      .directory-heading { border-color: #F5CB5C66; padding-bottom: 9px; }
-      .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 18px; margin-top: 12px; }
-      .category {
-        min-height: 0; padding: 11px 6px; border: 0; background: transparent;
-        color: var(--sun); text-shadow: inherit; display: flex; align-items: baseline; gap: 12px;
-        transition: color .15s, background .15s;
-      }
-      .category .number { display: inline; margin: 0; font-size: 0; color: inherit; }
-      .category .number::before { content: "[" counter(section, decimal-leading-zero) "]"; font-size: 12px; }
-      .directory { counter-reset: section; }
-      .category { counter-increment: section; }
-      .category .name { font-size: 13px; letter-spacing: -.025em; }
-      .category .arrow { display: none; }
-      .category:hover, .category:focus-visible {
-        background: var(--sun); color: var(--black); transform: none; text-shadow: none;
-      }
-      .directory-note { max-width: 510px; margin: 18px auto 0; color: var(--grey); font-size: 10px; line-height: 1.7; text-shadow: none; }
-      .directory-note::before { display: none; }
-      .prompt { max-width: 510px; margin: 20px auto 0; text-align: left; font-size: 12px; text-transform: uppercase; }
-      .cursor { display: inline-block; width: 8px; height: 13px; background: var(--sun); vertical-align: -2px; animation: blink 1.2s steps(1) infinite; box-shadow: 0 0 8px #F5CB5C80; }
-      @keyframes blink { 50% { opacity: 0; } }
-      @media (max-width: 760px) {
-        .terminal { min-height: calc(100svh - clamp(24px, 6vw, 80px)); border-width: 8px; border-radius: 28px / 22px; }
-        header, footer { margin-inline: 10px; padding: 15px 8px; }
-        main { padding: 36px 20px; }
-        .micro { font-size: 9px; }
-        .brand { gap: 8px; }
-        .directory { gap: 2px 8px; }
-        .category { gap: 7px; padding-inline: 2px; }
-        .category .name, .category .number::before { font-size: 11px; }
-        .footer-right { display: none; }
-      }
-      @media (max-width: 380px) {
-        main { padding-inline: 12px; }
-        h1 { font-size: 33px; }
+      @media (max-width: 480px) {
+        .header-note { padding: 12px; font-size: 9px; }
+        .brand { gap: 10px; }
+        .brand .micro { font-size: 9px; }
+        .stamp { padding: 14px; }
+        .micro { font-size: 10px; }
+        .hero-meta span:last-child { display: none; }
+        .hero-bottom { grid-template-columns: 1fr; }
+        .hero-bottom p:last-child { text-align: left; padding-top: 0; }
+        .index-intro { flex-direction: column; align-items: start; gap: 10px; }
         .directory { grid-template-columns: 1fr; }
-      }
-      @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .category { transition: none; } }
-      /* Pantalla abierta con actividad gráfica confinada a los laterales. */
-      body { padding: 0; background: var(--black); }
-      .terminal {
-        min-height: 100svh; border: 0; border-radius: 0; box-shadow: none;
-      }
-      .terminal::after { box-shadow: none; border-radius: 0; }
-      header, footer { position: relative; z-index: 2; }
-      .content { z-index: 2; }
-      h1, .category .name, .overline, .subtitle, .prompt, .micro {
-        animation: phosphor-glow 8s linear infinite;
-      }
-      .category:nth-child(3n) .name { animation-delay: -2.7s; }
-      .category:nth-child(2n) .name { animation-delay: -5.3s; }
-      @keyframes phosphor-glow {
-        0%, 19%, 21%, 63%, 65%, 100% { text-shadow: 0 0 3px #F5CB5C30; }
-        20%, 64% { text-shadow: 0 0 2px #F5CB5C20; }
-        20.5%, 64.5% { text-shadow: 0 0 4px #F5CB5C40; }
-      }
-      .category:hover .name, .category:focus-visible .name { animation: none; text-shadow: none; }
-      .terminal { text-shadow: 0 0 3px #F5CB5C25; }
-      .terminal::before {
-        background: repeating-linear-gradient(transparent 0 3px, #24242312 3px 4px);
-      }
-      .emblem { filter: drop-shadow(0 0 3px #F5CB5C30); }
-      .image-channel {
-        position: absolute; top: 50%; transform: translateY(-50%);
-        width: calc((100% - 760px) / 2); height: min(440px, 68%);
-        overflow: hidden; pointer-events: none; isolation: isolate;
-        mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
-      }
-      .image-channel-left { left: 20px; }
-      .image-channel-right { right: 20px; }
-      .image-channel::after {
-        content: ""; position: absolute; inset: 0; z-index: 1;
-        background: repeating-linear-gradient(transparent 0 3px, #24242335 3px 4px);
-        pointer-events: none;
-      }
-      .image-slide {
-        position: absolute; inset: 0; margin: 0; display: grid; align-items: center;
-        opacity: 0; animation: image-transmission 24s ease-in-out infinite;
-      }
-      .image-slide:nth-child(1) { animation-delay: -2s; }
-      .image-slide:nth-child(2) { animation-delay: -18s; }
-      .image-slide:nth-child(3) { animation-delay: -10s; }
-      .image-channel-right .image-slide:nth-child(1) { animation-delay: -6s; }
-      .image-channel-right .image-slide:nth-child(2) { animation-delay: -22s; }
-      .image-channel-right .image-slide:nth-child(3) { animation-delay: -14s; }
-      .image-slide img {
-        display: block; width: 100%; height: 100%; max-height: 440px; object-fit: contain;
-        filter: saturate(.65) sepia(.18) brightness(.93) drop-shadow(0 0 5px #F5CB5C25);
-        animation: image-phosphor 9s linear infinite;
-      }
-      .image-channel-right img { animation-delay: -3.4s; }
-      @keyframes image-transmission {
-        0% { opacity: 0; transform: translateX(-14%); }
-        5%, 28% { opacity: 1; transform: translateX(0); }
-        33.333%, 100% { opacity: 0; transform: translateX(14%); }
-      }
-      @keyframes image-phosphor {
-        0%, 36%, 38%, 75%, 77%, 100% { filter: saturate(.65) sepia(.18) brightness(.93) drop-shadow(0 0 5px #F5CB5C25); }
-        37%, 76% { filter: saturate(.65) sepia(.18) brightness(.88) drop-shadow(0 0 3px #F5CB5C20); }
-      }
-      @media (max-width: 1100px) { .image-channel { display: none; } }
-      @media (prefers-reduced-motion: reduce) {
-        h1, .category .name, .overline, .subtitle, .prompt, .micro,
-        .image-slide, .image-slide img { animation: none; }
-        .image-slide:first-child { opacity: 1; }
+        .category { min-height: 74px; }
+        .name { font-size: 26px; }
+        .ticker, footer { flex-direction: column; gap: 8px; }
       }
     </style>
   </head>
   <body>
-    <div class="terminal">
-      <header>
-        <div class="brand">
-          <span class="monogram" aria-hidden="true">RR</span>
-          <span class="micro">Archivo creativo<br><span class="muted">Portfolio / Vol. 01</span></span>
+    <header>
+      <div class="brand"><span class="stamp">RR</span><span class="micro">Archivo creativo<br>Portfolio / Vol. 01</span></div>
+      <span class="micro header-note">En construcción</span>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="artist-name">
+        <div class="micro hero-meta"><span>Artista / Archivo independiente</span><span>Digital ↔ Físico</span></div>
+        <h1 id="artist-name"><span>Ruben</span> <span>Ramos</span></h1>
+        <div class="micro hero-bottom"><p>Mundos. Materia. Imaginación.</p><p>Arte digital & objetos físicos / 001</p></div>
+      </section>
+      <section class="index" aria-labelledby="index-title">
+        <div class="index-intro">
+          <div><span class="micro">[ 01 — 08 ]</span><h2 id="index-title">Índice de<br>proyectos</h2></div>
+          <div><span class="big-arrow" aria-hidden="true">↗</span><p class="micro" id="directory-note">Archivo en construcción.<br>Secciones disponibles próximamente.</p></div>
         </div>
-        <span class="micro muted header-detail">Arte digital & objetos físicos</span>
-        <span class="micro status">Sistema online</span>
-      </header>
-      <main>
-        <div class="image-channel image-channel-left" aria-hidden="true">
-          <figure class="image-slide"><img src="assets/images/ruben-ramos-textures02.jpg" alt="" decoding="async"></figure>
-          <figure class="image-slide"><img src="assets/images/ruben-ramos-tau-minis-rubenramos-01.jpg" alt="" decoding="async"></figure>
-          <figure class="image-slide"><img src="assets/images/ruben-ramos-walls01.jpg" alt="" decoding="async"></figure>
-        </div>
-        <div class="image-channel image-channel-right" aria-hidden="true">
-          <figure class="image-slide"><img src="assets/images/ruben-ramos-2k-03-rubenramos.jpg" alt="" decoding="async"></figure>
-          <figure class="image-slide"><img src="assets/images/ruben-ramos-tec-9-render10-ue4.jpg" alt="" decoding="async"></figure>
-          <figure class="image-slide"><img src="assets/images/ruben-ramos-tremendonormal.jpg" alt="" decoding="async"></figure>
-        </div>
-        <div class="grid" aria-hidden="true"></div>
-        <span class="side-label" aria-hidden="true">RR — Creative archive / Index 001</span>
-        <div class="content">
-          <p class="micro overline">RR / Terminal de archivo</p>
-          <svg class="emblem" viewBox="0 0 180 150" fill="none" aria-hidden="true">
-            <defs>
-              <pattern id="phosphor" width="4" height="4" patternUnits="userSpaceOnUse">
-                <path d="M0 1H4" stroke="currentColor" stroke-width="2.5"/>
-              </pattern>
-            </defs>
-            <g fill="url(#phosphor)">
-              <path d="M90 4 14 48 48 65 90 40Z"/>
-              <path d="M96 4 166 45 132 64 96 42Z"/>
-              <path d="M12 55 44 73 44 115 12 96Z"/>
-              <path d="M50 76 90 52 90 91 50 115Z"/>
-              <path d="M97 52 128 71 97 90Z"/>
-              <path d="M136 73 168 54 168 97 97 139 97 102Z"/>
-              <path d="M50 123 90 100 90 139Z"/>
-            </g>
-            <path d="M3 35V12H26M154 12H177V35M3 114V140H26M154 140H177V114" stroke="currentColor" opacity=".5"/>
-          </svg>
-          <h1>Ruben <span>Ramos</span></h1>
-          <p class="subtitle">Mundos · Materia · Imaginación</p>
-          <nav aria-label="Categorías del portfolio" aria-describedby="directory-note">
-            <div class="micro directory-heading">
-              <span>Índice de proyectos</span>
-              <span class="muted">08 / Secciones</span>
-            </div>
-            <div class="directory">
-              <button class="category" type="button" aria-disabled="true"><span class="number">01 / ENV</span><span class="name">Environments</span><span class="arrow" aria-hidden="true">↗</span></button>
-              <button class="category" type="button" aria-disabled="true"><span class="number">02 / AST</span><span class="name">Assets</span><span class="arrow" aria-hidden="true">↗</span></button>
-              <button class="category" type="button" aria-disabled="true"><span class="number">03 / MAT</span><span class="name">Materials</span><span class="arrow" aria-hidden="true">↗</span></button>
-              <button class="category" type="button" aria-disabled="true"><span class="number">04 / CHR</span><span class="name">Personajes</span><span class="arrow" aria-hidden="true">↗</span></button>
-              <button class="category" type="button" aria-disabled="true"><span class="number">05 / TXT</span><span class="name">Artículos</span><span class="arrow" aria-hidden="true">↗</span></button>
-              <button class="category" type="button" aria-disabled="true"><span class="number">06 / PRD</span><span class="name">Productos</span><span class="arrow" aria-hidden="true">↗</span></button>
-              <button class="category" type="button" aria-disabled="true"><span class="number">07 / MIN</span><span class="name">Minis</span><span class="arrow" aria-hidden="true">↗</span></button>
-              <button class="category" type="button" aria-disabled="true"><span class="number">08 / 3DP</span><span class="name">Impresión 3D</span><span class="arrow" aria-hidden="true">↗</span></button>
-            </div>
-          </nav>
-          <p class="directory-note" id="directory-note">Archivo en construcción. Secciones disponibles próximamente.</p>
-          <p class="prompt" aria-hidden="true">&gt; Seleccionar archivo_ <span class="cursor"></span></p>
-        </div>
-      </main>
-      <footer class="micro">
-        <span>© Ruben Ramos <span aria-hidden="true">/</span> Portfolio personal</span>
-        <div class="footer-right"><span>Fin de transmisión <span style="color: var(--coral)" aria-hidden="true">■</span></span><span class="barcode" aria-hidden="true"></span></div>
-      </footer>
-    </div>
+        <nav class="directory" aria-label="Categorías del portfolio" aria-describedby="directory-note">
+          <button class="category" type="button" aria-disabled="true"><span class="number">01</span><span class="name">Environments</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <button class="category" type="button" aria-disabled="true"><span class="number">02</span><span class="name">Assets</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <button class="category" type="button" aria-disabled="true"><span class="number">03</span><span class="name">Materials</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <button class="category" type="button" aria-disabled="true"><span class="number">04</span><span class="name">Personajes</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <button class="category" type="button" aria-disabled="true"><span class="number">05</span><span class="name">Artículos</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <button class="category" type="button" aria-disabled="true"><span class="number">06</span><span class="name">Productos</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <button class="category" type="button" aria-disabled="true"><span class="number">07</span><span class="name">Minis</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <button class="category" type="button" aria-disabled="true"><span class="number">08</span><span class="name">Impresión 3D</span><span class="arrow" aria-hidden="true">↗</span></button>
+        </nav>
+      </section>
+      <div class="ticker micro"><span>Del concepto a la materia.</span><span>Entornos / Objetos / Escultura / Experimentación</span></div>
+    </main>
+    <footer class="micro"><span>© Ruben Ramos / Portfolio personal</span><span class="terminal-note">Sistema online _</span></footer>
   </body>
 </html>
