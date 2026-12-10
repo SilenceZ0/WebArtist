@@ -1,0 +1,42 @@
+/* Temas de color. Se carga antes que el resto de hojas.
+   Oscuro (por defecto): Carbon Black, Graphite, Soft Linen, Alabaster Grey, Tuscan Sun, Coral Glow.
+   Claro: Ivory Paper, Sage Mist, Carbon Black, Slate, Deep Ochre, Burnt Coral. */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #242423;        /* Carbon Black */
+  --surface: #333533;   /* Graphite */
+  --fg: #E8EDDF;        /* Soft Linen */
+  --muted: #CFDBD5;     /* Alabaster Grey */
+  --accent: #F5CB5C;    /* Tuscan Sun */
+  --hot: #FF7247;       /* Coral Glow */
+  --on-accent: #242423;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F1F3EA;        /* Ivory Paper */
+  --surface: #DDE3D8;   /* Sage Mist */
+  --fg: #242423;        /* Carbon Black */
+  --muted: #4F5752;     /* Slate */
+  --accent: #735200;    /* Deep Ochre */
+  --hot: #9E3410;       /* Burnt Coral */
+  --on-accent: #F1F3EA;
+}
+/* El brillo de fósforo solo tiene sentido sobre fondo oscuro. */
+[data-theme="light"] body, [data-theme="light"] body * { text-shadow: none !important; }
+html { transition: background-color .25s; }
+
+/* Conmutador de tema (arriba a la derecha, dentro del header). */
+header > :first-child { margin-right: auto; }
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 8px; flex: none; cursor: pointer;
+  padding: 6px 9px; border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); background: transparent;
+  color: var(--accent); font: 10px/1 "Courier New", monospace; letter-spacing: .1em; text-transform: uppercase;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.theme-toggle svg { width: 14px; height: 14px; display: block; }
+.theme-toggle:hover, .theme-toggle:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--on-accent); text-shadow: none; }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle .moon, [data-theme="light"] .theme-toggle .sun { display: none; }
+[data-theme="light"] .theme-toggle .moon { display: block; }
+@media (max-width: 650px) { .theme-toggle-label { display: none; } .theme-toggle { padding: 6px; } }
+@media (prefers-reduced-motion: reduce) { html, .theme-toggle { transition: none; } }
