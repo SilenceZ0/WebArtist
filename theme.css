@@ -1,6 +1,6 @@
 /* Temas de color. Se carga antes que el resto de hojas.
    Oscuro (por defecto): Carbon Black, Graphite, Soft Linen, Alabaster Grey, Tuscan Sun, Coral Glow.
-   Claro: Ivory Paper, Sage Mist, Carbon Black, Slate, Deep Ochre, Burnt Coral. */
+   Claro (índigo): Mist Paper, Lavender Grey, Carbon Black, Storm Slate, Ink Indigo, Rose Coral. */
 :root, [data-theme="dark"] {
   color-scheme: dark;
   --bg: #242423;        /* Carbon Black */
@@ -13,13 +13,13 @@
 }
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #F1F3EA;        /* Ivory Paper */
-  --surface: #DDE3D8;   /* Sage Mist */
+  --bg: #F2F2F6;        /* Mist Paper */
+  --surface: #E1E1EC;   /* Lavender Grey */
   --fg: #242423;        /* Carbon Black */
-  --muted: #4F5752;     /* Slate */
-  --accent: #735200;    /* Deep Ochre */
-  --hot: #9E3410;       /* Burnt Coral */
-  --on-accent: #F1F3EA;
+  --muted: #4E5063;     /* Storm Slate */
+  --accent: #3D3A8C;    /* Ink Indigo */
+  --hot: #B03A5B;       /* Rose Coral */
+  --on-accent: #F2F2F6;
 }
 /* El brillo de fósforo solo tiene sentido sobre fondo oscuro. */
 [data-theme="light"] body, [data-theme="light"] body * { text-shadow: none !important; }

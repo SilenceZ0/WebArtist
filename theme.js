@@ -1,6 +1,6 @@
 /* Tema claro/oscuro. Se carga en <head> (sin defer) para aplicar el tema antes de pintar. */
 (() => {
-  const KEY = 'rr-theme', root = document.documentElement, COLORS = { dark: '#242423', light: '#F1F3EA' };
+  const KEY = 'rr-theme', root = document.documentElement, COLORS = { dark: '#242423', light: '#F2F2F6' };
   const stored = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const apply = (t) => {
     root.dataset.theme = t;
