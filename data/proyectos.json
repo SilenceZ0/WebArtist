@@ -206,6 +206,139 @@
           "h": 868
         }
       ]
+    },
+    {
+      "slug": "the-devil-door-environment-in-ue5",
+      "title": "The Devil Door - Environment in UE5",
+      "category": "environments",
+      "date": "2026-12-10",
+      "year": "2026",
+      "type": "Proyecto personal",
+      "role": "3D Enviroment artist",
+      "summary": "Enviroment en UE5, de estilo fantasia medieval oscura",
+      "description": "My intention was to create an environment completely in a week. Creating high and low resolution assets, textures, materials and everything needed to represent this dark and strange place. One of my main ideas was to try an environment with a reduced amount of assets, and see, to what extent I could build something attractive.. For this environment I have not used nanite, I tried to optimize the different assets as much as possible, doing retopology in Blender.",
+      "software": [
+        "Blender",
+        "Zbrush",
+        "Substance Painter",
+        "Substance Designer",
+        "Unreal Engine 5",
+        "DaVinci Resolve"
+      ],
+      "tags": [
+        "Enviroment"
+      ],
+      "specs": [],
+      "cover": 0,
+      "draft": false,
+      "media": [
+        {
+          "type": "image",
+          "src": "proyectos/the-devil-door-environment-in-ue5/ruben-ramos-enviro-07.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/the-devil-door-environment-in-ue5/ruben-ramos-enviro-01.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/the-devil-door-environment-in-ue5/ruben-ramos-enviro-02.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/the-devil-door-environment-in-ue5/ruben-ramos-enviro-03.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/the-devil-door-environment-in-ue5/ruben-ramos-enviro-04.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/the-devil-door-environment-in-ue5/ruben-ramos-enviro-05.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/the-devil-door-environment-in-ue5/ruben-ramos-enviro-06.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/the-devil-door-environment-in-ue5/ruben-ramos-enviro-08.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/the-devil-door-environment-in-ue5/ruben-ramos-enviro-09.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/the-devil-door-environment-in-ue5/ruben-ramos-assets.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/the-devil-door-environment-in-ue5/ruben-ramos-water.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=ysoEdGSNiw0",
+          "caption": "",
+          "note": "Vídeo",
+          "tall": false
+        }
+      ]
     }
   ]
 }
