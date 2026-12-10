@@ -248,6 +248,41 @@
       @keyframes frame-fade { 0%, 100% { opacity: 0; } 40%, 62% { opacity: .75; } }
       @media (max-width: 620px) { .frame-art { display: none; } }
       @media (prefers-reduced-motion: reduce) { .frame-art { animation: none; opacity: .5; } }
+      /* Shop: sustituye al índice dentro del mismo marco, con las tiendas en horizontal. */
+      .shop { max-width: 510px; margin: 36px auto 0; }
+      .shop[hidden] { display: none; }
+      #shop-title { color: var(--accent); outline: none; }
+      .shop-back { color: var(--muted); text-decoration: none; padding: 0 4px; }
+      .shop-back:hover, .shop-back:focus-visible { background: var(--accent); color: var(--on-accent); text-shadow: none; }
+      .shop-links { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .shop-link {
+        position: relative; display: flex; flex-direction: column; gap: 22px; min-height: 110px; padding: 12px;
+        border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); text-decoration: none; text-align: left;
+        background: color-mix(in srgb, var(--bg) 70%, transparent); transition: background .15s, color .15s, border-color .15s;
+      }
+      .shop-link[href] { cursor: pointer; }
+      /* Líneas a 45º desplazándose de izquierda a derecha en el hueco entre el número y el nombre. */
+      .shop-link::before {
+        content: ""; position: absolute; inset: 32px 12px 40px; pointer-events: none;
+        --line: color-mix(in srgb, var(--accent) 45%, transparent);
+        background: linear-gradient(45deg, var(--line) 0 10%, transparent 10% 50%, var(--line) 50% 60%, transparent 60%) 0 0 / 12px 12px;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+        animation: shop-lines 1.1s linear infinite;
+      }
+      .shop-links li:nth-child(2) .shop-link::before { animation-delay: -.37s; }
+      .shop-links li:nth-child(3) .shop-link::before { animation-delay: -.73s; }
+      .shop-link[href]:hover::before, .shop-link:focus-visible::before { --line: color-mix(in srgb, var(--on-accent) 55%, transparent); animation-duration: .5s; }
+      @keyframes shop-lines { to { background-position: 12px 0; } }
+      .shop-num { font-size: 10px; letter-spacing: .1em; color: var(--muted); }
+      .shop-name { margin-top: auto; font: 600 14px "Orbitron", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+      .shop-go { position: absolute; top: 10px; right: 12px; font-size: 14px; transition: transform .2s; }
+      .shop-link[href]:hover, .shop-link:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--on-accent); text-shadow: none; }
+      .shop-link[href]:hover .shop-num, .shop-link:focus-visible .shop-num { color: var(--on-accent); }
+      .shop-link[href]:hover .shop-go { transform: translate(3px, -3px); }
+      .shop-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      @media (max-width: 480px) { .shop-links { grid-template-columns: 1fr; } .shop-link { min-height: 0; flex-direction: row; align-items: baseline; gap: 12px; } .shop-name { margin-top: 0; } .shop-link::before { inset: 12px 40px 12px 45%; } }
+      @media (prefers-reduced-motion: reduce) { .shop-link, .shop-go { transition: none; } .shop-link::before { animation: none; } }
     </style>
   </head>
   <body>
@@ -285,10 +320,10 @@
           <h1>Rubén <span>Ramos</span></h1>
           <div class="frame">
             <pre class="frame-art" aria-hidden="true"></pre>
-          <nav aria-label="Categorías del portfolio" aria-describedby="directory-note">
+          <nav aria-label="Categorías del portfolio">
             <div class="micro directory-heading">
               <span>Índice de proyectos</span>
-              <span class="muted">08 / Secciones</span>
+              <span class="muted">09 / Secciones</span>
             </div>
             <div class="directory">
               <a class="category" href="environments.html" style="text-decoration: none; cursor: pointer"><span class="number">01 / ENV</span><span class="name">Environments</span><span class="arrow" aria-hidden="true">↗</span></a>
@@ -299,10 +334,20 @@
               <button class="category" type="button" aria-disabled="true"><span class="number">06 / PRD</span><span class="name">Productos</span><span class="arrow" aria-hidden="true">↗</span></button>
               <a class="category" href="minis.html" style="text-decoration: none; cursor: pointer"><span class="number">07 / MIN</span><span class="name">Minis</span><span class="arrow" aria-hidden="true">↗</span></a>
               <a class="category" href="impresion-3d.html" style="text-decoration: none; cursor: pointer"><span class="number">08 / 3DP</span><span class="name">Impresión 3D</span><span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="category" href="#shop" style="text-decoration: none; cursor: pointer"><span class="number">09 / SHP</span><span class="name">Shop</span><span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </nav>
-          <p class="directory-note" id="directory-note">Galerías y artículos disponibles. Productos, próximamente.</p>
-          <p class="prompt" aria-hidden="true">&gt; Seleccionar archivo_ <span class="cursor"></span></p>
+          <section class="shop" id="shop" aria-labelledby="shop-title" hidden>
+            <div class="micro directory-heading">
+              <span id="shop-title" tabindex="-1">Shop / Dónde encontrar mi contenido</span>
+              <a class="shop-back" href="#indice">&lt; Índice</a>
+            </div>
+            <ul class="shop-links">
+              <li><a class="shop-link" href="https://cubebrush.co/rubenramos" target="_blank" rel="noopener" aria-label="CubeBrush (se abre en una pestaña nueva)"><span class="shop-num">[01]</span><span class="shop-name">CubeBrush</span><span class="shop-go" aria-hidden="true">↗</span></a></li>
+              <li><a class="shop-link" href="https://www.artstation.com/rramos101/store?tab=digital_product" target="_blank" rel="noopener" aria-label="ArtStation (se abre en una pestaña nueva)"><span class="shop-num">[02]</span><span class="shop-name">ArtStation</span><span class="shop-go" aria-hidden="true">↗</span></a></li>
+              <li><a class="shop-link" aria-disabled="true"><span class="shop-num">[03]</span><span class="shop-name">Fab</span><span class="shop-go" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </section>
           <a class="contact" href="mailto:TU-EMAIL@ejemplo.com?subject=Contacto%20desde%20el%20portfolio" aria-label="Contactar por email con Rubén Ramos">
             <span class="contact-icon" aria-hidden="true">[ <i>●</i> ]</span>
             <span class="contact-text">
@@ -396,6 +441,21 @@
         }
         new ResizeObserver(() => { resize(); last = 0; if (reduce) frame(1e9); }).observe(c);
         resize(); requestAnimationFrame(frame);
+      })();
+    </script>
+    <script>
+      // Vista Shop: #shop muestra las tiendas en lugar del índice (el botón Atrás del navegador vuelve).
+      (() => {
+        const nav = document.querySelector('nav'), shop = document.getElementById('shop');
+        if (!nav || !shop) return;
+        let first = true;
+        function route() {
+          const isShop = location.hash === '#shop';
+          nav.hidden = isShop; shop.hidden = !isShop;
+          if (!first) (isShop ? document.getElementById('shop-title') : nav.querySelector('a[href="#shop"]')).focus({ preventScroll: true });
+          first = false;
+        }
+        addEventListener('hashchange', route); route();
       })();
     </script>
     <script>
