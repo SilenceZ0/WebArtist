@@ -1,0 +1,211 @@
+{
+  "proyectos": [
+    {
+      "slug": "environment-01",
+      "title": "Corredor de luz",
+      "category": "environments",
+      "date": "2026-12-01",
+      "year": "[editar]",
+      "type": "Proyecto personal",
+      "role": "3D Environment Artist",
+      "summary": "Estudio de entorno: escala, repetición y una única entrada de luz cálida.",
+      "description": "[editar] Estudio de entorno centrado en la escala y la luz: un corredor monumental donde la repetición del suelo lleva la mirada hacia el fondo y una única entrada de luz cálida rompe la simetría.\n\n[editar] Escena construida y renderizada en Blender, con encuadre panorámico de cine.",
+      "software": [
+        "Blender"
+      ],
+      "tags": [
+        "Environment",
+        "Lighting",
+        "Composición",
+        "Render"
+      ],
+      "specs": [],
+      "cover": 0,
+      "draft": false,
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/images/enviroments/ruben-ramos-123131.jpg",
+          "alt": "Render final: pasillo monumental con suelo de bloques y luz cenital cálida",
+          "caption": "Render final",
+          "note": "Blender",
+          "w": 1703,
+          "h": 892
+        },
+        {
+          "type": "image",
+          "src": "assets/images/enviroments/ruben-ramos-gkll9d9xcaaldwx.jpg",
+          "alt": "Captura de Blender con la escena, la cámara y la vista previa del render",
+          "caption": "Proceso · escena y cámara en Blender",
+          "note": "WIP",
+          "w": 1680,
+          "h": 679
+        }
+      ]
+    },
+    {
+      "slug": "stone-wall-multiple-variations-substance-designer",
+      "title": "Stone Wall (multiple variations) - Substance Designer",
+      "category": "materials",
+      "date": "2026-12-10",
+      "year": "2026",
+      "type": "Proyecto personal",
+      "role": "Material artist",
+      "summary": "Estudio de diversos materiales creados procedurales",
+      "description": "Hello!\nThis is my latest creation using substance designer and marmoset toolbag. I have sought to create as many variations as possible. The node system is really a great resource to generate many types of texture, just by changing the initial shapes. Hope you like it!",
+      "software": [
+        "Substance Designer",
+        "Marmoset Toolbag"
+      ],
+      "tags": [
+        "materials",
+        "procedural",
+        "stone",
+        "medieval",
+        "gameready",
+        "unreal engine",
+        "marmoset"
+      ],
+      "specs": [],
+      "cover": 0,
+      "draft": false,
+      "media": [
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-portada.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-2k-06-rubenramos.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-2k-05-rubenramos.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-2k-04-rubenramos.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-2k-03-rubenramos.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-2k-02-rubenramos.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-2k-01-rubenramos.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-2k-00-rubenramos.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-textures02.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-textures01.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-walls02.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-walls01.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-stonewall-var2.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-stonewall-var1.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/stone-wall-multiple-variations-substance-designer/ruben-ramos-screenshot-1.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1034,
+          "h": 868
+        }
+      ]
+    }
+  ]
+}

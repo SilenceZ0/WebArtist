@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#242423">
+  <title>Editor de publicaciones — Rubén Ramos</title>
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 13px/1.5 "Courier New", monospace; }
+    header { display: flex; align-items: center; gap: 16px; padding: 14px 22px; border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+    header strong { color: var(--accent); letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+    header .folder { color: var(--muted); font-size: 11px; }
+    button, .btn { font: inherit; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; padding: 7px 12px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); background: transparent; color: var(--accent); text-decoration: none; }
+    button:hover, .btn:hover, button:focus-visible { background: var(--accent); color: var(--on-accent); }
+    button.primary { background: var(--accent); color: var(--on-accent); }
+    button.primary:hover { filter: brightness(1.1); }
+    button.danger { border-color: var(--hot); color: var(--hot); }
+    button.danger:hover { background: var(--hot); color: var(--on-accent); }
+    button:disabled { opacity: .4; cursor: default; background: transparent; color: var(--accent); }
+    .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: calc(100vh - 56px); }
+    aside { border-right: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); padding: 16px; }
+    aside h2 { margin: 18px 0 6px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    aside ul { list-style: none; margin: 0; padding: 0; }
+    aside li button { width: 100%; text-align: left; border: 0; text-transform: none; letter-spacing: 0; font-size: 12px; padding: 6px 8px; color: var(--fg); }
+    aside li button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+    aside li button:hover { color: var(--on-accent); }
+    .tag-draft { color: var(--hot); font-size: 10px; margin-left: 6px; }
+    main { padding: 22px 28px 120px; max-width: 1100px; }
+    .empty { color: var(--muted); padding: 40px 0; }
+    fieldset { border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); margin: 0 0 18px; padding: 16px 18px 18px; }
+    legend { padding: 0 8px; color: var(--accent); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px 16px; }
+    label { display: grid; gap: 4px; align-content: start; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    label.wide { grid-column: 1 / -1; }
+    label.check { display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 12px; color: var(--fg); }
+    input, select, textarea { font: inherit; font-size: 13px; color: var(--fg); background: color-mix(in srgb, var(--surface) 60%, transparent); border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); padding: 7px 9px; width: 100%; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+    input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--accent); }
+    textarea { min-height: 150px; resize: vertical; line-height: 1.6; }
+    .hint { font-size: 11px; color: var(--muted); margin: 6px 0 0; text-transform: none; letter-spacing: 0; }
+    .rows { display: grid; gap: 8px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+    .drop { display: grid; place-items: center; gap: 8px; padding: 26px; border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); color: var(--muted); text-align: center; }
+    .drop.over { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+    .media { display: grid; gap: 10px; margin-top: 14px; }
+    .item { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 14px; padding: 10px; border: 1px solid color-mix(in srgb, var(--muted) 25%, transparent); }
+    .item .thumb { width: 150px; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface); display: grid; place-items: center; color: var(--muted); font-size: 11px; text-align: center; padding: 4px; }
+    .item .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; }
+    .item .fields .wide { grid-column: 1 / -1; }
+    .item .tools { display: grid; gap: 6px; align-content: start; }
+    .item .tools button { padding: 5px 8px; }
+    .item .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: var(--muted); }
+    .pending { color: var(--hot); }
+    .bar { position: fixed; left: 280px; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 12px 28px; background: var(--bg); border-top: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+    .bar .status { margin-right: auto; color: var(--muted); font-size: 12px; }
+    .bar .status.dirty { color: var(--hot); }
+    .bar .status.ok { color: var(--accent); }
+    .connect { max-width: 620px; margin: 60px auto; padding: 0 22px; }
+    .connect h1 { color: var(--accent); font-size: 18px; letter-spacing: .1em; text-transform: uppercase; }
+    .connect ol { padding-left: 20px; color: var(--muted); }
+    .connect p.err { color: var(--hot); }
+    [hidden] { display: none !important; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } aside { border-right: 0; } .bar { left: 0; } .item { grid-template-columns: 1fr; } .item .thumb { width: 100%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>RR / Editor de publicaciones</strong>
+    <span class="folder" id="folder-name"></span>
+  </header>
+
+  <section class="connect" id="connect">
+    <h1>Conectar la carpeta de la web</h1>
+    <p>El editor guarda las publicaciones y copia las imágenes directamente en la carpeta del proyecto de tu PC.</p>
+    <ol>
+      <li>Abre esta página desde el servidor local (<code>http://localhost:8765/admin.html</code>) en Chrome o Edge.</li>
+      <li>Pulsa el botón y elige la carpeta <code>WebArtist</code> (la que contiene <code>index.html</code>).</li>
+      <li>Acepta el permiso de edición que pide el navegador.</li>
+    </ol>
+    <p><button class="primary" id="pick" type="button">Elegir carpeta de la web</button> <button id="reconnect" type="button" hidden>Reconectar última carpeta</button></p>
+    <p class="err" id="connect-err" role="alert"></p>
+  </section>
+
+  <div class="layout" id="app" hidden>
+    <aside>
+      <button class="primary" id="new" type="button" style="width:100%">+ Nueva publicación</button>
+      <div id="list"></div>
+    </aside>
+    <main>
+      <p class="empty" id="empty">Elige una publicación de la lista o crea una nueva.</p>
+      <form id="form" hidden autocomplete="off">
+        <fieldset>
+          <legend>Publicación</legend>
+          <div class="grid">
+            <label class="wide">Título<input name="title" required placeholder="Corredor de luz"></label>
+            <label>Categoría<select name="category" id="category"></select></label>
+            <label>Fecha de publicación<input name="date" type="date" required></label>
+            <label>Año del proyecto<input name="year" placeholder="2026"></label>
+            <label>Tipo<input name="type" list="types" placeholder="Proyecto personal"></label>
+            <label>Tu rol<input name="role" placeholder="3D Environment Artist"></label>
+            <label>Dirección (slug)<input name="slug" pattern="[a-z0-9-]+" required placeholder="corredor-de-luz"><span class="hint" id="slug-hint">Se genera desde el título. Queda fija al guardar por primera vez.</span></label>
+            <label class="check wide"><input type="checkbox" name="draft"> Borrador (no aparece en las galerías)</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Textos</legend>
+          <div class="grid">
+            <label class="wide">Resumen (una línea: galerías y buscadores)<input name="summary" maxlength="180" placeholder="Estudio de entorno centrado en la escala y la luz."></label>
+            <label class="wide">Descripción<textarea name="description" placeholder="Cuenta el proyecto. Deja una línea en blanco entre párrafos."></textarea><span class="hint">Una línea en blanco separa párrafos.</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Software y tags</legend>
+          <div class="grid">
+            <label class="wide">Software (separado por comas)<input name="software" list="softwares" placeholder="Blender, Substance Painter, Unreal Engine 5"></label>
+            <label class="wide">Tags (separados por comas)<input name="tags" placeholder="Environment, Lighting, Render"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ficha técnica (campos extra)</legend>
+          <div class="rows" id="specs"></div>
+          <p><button type="button" id="add-spec">+ Añadir campo</button> <span class="hint">Ej.: Polígonos · 120k tris, Texturas · 4K PBR, Motor · Unreal 5.4</span></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Imágenes y vídeos</legend>
+          <div class="drop" id="drop">
+            <span>Arrastra aquí tus imágenes (JPG, PNG, WebP, GIF)</span>
+            <span><button type="button" id="add-images">Elegir imágenes</button> <button type="button" id="add-video">+ Añadir vídeo / web</button></span>
+            <input type="file" id="files" accept="image/*" multiple hidden>
+          </div>
+          <label class="check" style="margin-top:10px"><input type="checkbox" id="optimize" checked> Optimizar al guardar: reducir a 2560 px de ancho las imágenes más grandes</label>
+          <div class="media" id="media"></div>
+        </fieldset>
+      </form>
+    </main>
+  </div>
+
+  <div class="bar" id="bar" hidden>
+    <span class="status" id="status" role="status"></span>
+    <button class="danger" id="delete" type="button">Eliminar</button>
+    <a class="btn" id="view" target="_blank" rel="noopener">Ver publicación ↗</a>
+    <button class="primary" id="save" type="button">Guardar</button>
+  </div>
+
+  <datalist id="types"><option value="Proyecto personal"><option value="Encargo"><option value="Colaboración"><option value="Estudio"><option value="Producto"></datalist>
+  <datalist id="softwares"><option value="Blender"><option value="ZBrush"><option value="Maya"><option value="3ds Max"><option value="Substance Painter"><option value="Substance Designer"><option value="Marmoset Toolbag"><option value="Unreal Engine 5"><option value="Photoshop"><option value="Houdini"><option value="Chitubox"></datalist>
+  <script src="publicaciones.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -27,7 +27,10 @@
     return { kind: host, src: u.href };
   }
 
-  document.querySelectorAll(".embed[data-src]").forEach(function (box) {
+  // Se expone para la plantilla de publicaciones, que pinta el contenido después de cargar los datos.
+  window.initEmbeds = function (root) {
+  (root || document).querySelectorAll(".embed[data-src]:not([data-ready])").forEach(function (box) {
+    box.dataset.ready = "1";
     const info = parse(box.dataset.src);
     if (!info) return;
     const title = box.dataset.title || info.kind;
@@ -59,4 +62,6 @@
     box.append(play);
     box.after(out);
   });
+  };
+  window.initEmbeds(document);
 })();
