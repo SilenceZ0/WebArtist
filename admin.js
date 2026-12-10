@@ -1,5 +1,5 @@
 /* Editor local de publicaciones.
-   Usa la File System Access API (Chrome/Edge, en localhost) para leer y escribir directamente
+   Usa la File System Access API (Chrome/Edge/Brave, en localhost) para leer y escribir directamente
    en la carpeta de la web: data/proyectos.json y las imágenes en proyectos/<slug>/. */
 (() => {
   const { CATEGORIES } = window.RR_PUB;
@@ -30,7 +30,7 @@
   }
   if (!window.showDirectoryPicker) {
     $('pick').disabled = true;
-    $('connect-err').textContent = 'Este navegador no permite editar carpetas locales. Usa Chrome o Edge y abre la página desde http://localhost.';
+    $('connect-err').textContent = 'Este navegador no permite editar carpetas locales. Usa Chrome, Edge o Brave (con brave://flags/#file-system-access-api activado) y abre la página desde http://localhost.';
   }
   $('pick').onclick = async () => {
     try { await connect(await showDirectoryPicker({ id: 'webartist', mode: 'readwrite' })); }
@@ -117,6 +117,7 @@
     st.className = 'status' + (v ? ' dirty' : msg ? ' ok' : '');
     st.textContent = msg || (v ? '● Cambios sin guardar' : isNew ? 'Nueva publicación' : 'Guardado');
     $('delete').disabled = isNew;
+    onDirty(v);
   }
   function updateView() {
     const v = $('view');
@@ -261,5 +262,37 @@
       form.hidden = true; $('bar').hidden = true; $('empty').hidden = false; renderList();
     } catch (e) { alert('No se pudo eliminar: ' + e.message); }
   };
+  /* ---------- Publicar (solo con serve.py: commit + push de data/ y proyectos/) ---------- */
+  var pub = $('publish'), pubCount = 0;
+  async function checkPublish() {
+    try {
+      const r = await fetch('/__publish', { cache: 'no-store' });
+      if (!r.ok) throw 0;
+      const j = await r.json();
+      pubCount = j.changes.length || (j.pending.length ? 1 : 0);
+      pub.hidden = false;
+      pub.classList.toggle('ready', pubCount > 0);
+      pub.textContent = pubCount ? `Publicar en la web ↑ (${j.changes.length || 'cambios'})` : 'Web al día ✓';
+      pub.title = pubCount ? 'Se subirá:\n' + (j.changes.join('\n') || j.pending.join('\n')) : 'No hay nada pendiente de publicar';
+      pub.disabled = !pubCount || dirty;
+    } catch { pub.hidden = true; }   // servidor sin botón (python -m http.server): se oculta
+  }
+  pub.onclick = async () => {
+    if (dirty) return alert('Guarda primero los cambios.');
+    if (!confirm(pub.title + '\n\n¿Publicar ahora? Tardará 1-2 minutos en verse en la web.')) return;
+    pub.disabled = true; pub.textContent = 'Publicando…';
+    try {
+      const r = await fetch('/__publish', { method: 'POST', headers: { 'X-RR-Publish': '1' } });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error + (j.detail ? '\n\n' + j.detail : ''));
+      setDirty(false, '✓ Publicado. En 1-2 minutos estará en la web.');
+    } catch (e) {
+      alert('No se pudo publicar:\n' + e.message);
+    }
+    checkPublish();
+  };
+  function onDirty(v) { if (!pub) return; if (v) pub.disabled = true; else checkPublish(); }
+  checkPublish();
+
   addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's' && !form.hidden) { e.preventDefault(); $('save').click(); } });
 })();

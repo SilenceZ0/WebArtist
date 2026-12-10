@@ -5,10 +5,11 @@ Portfolio personal de artista. Web estática con HTML, CSS y JS, sin dependencia
 ## Vista local
 
 Las publicaciones se cargan desde `data/proyectos.json`, así que hace falta un servidor local
-(abrir el HTML con doble clic no carga los datos). Desde la carpeta del proyecto:
+(abrir el HTML con doble clic no carga los datos). Lo más cómodo: doble clic en **`editor.bat`**, que arranca
+el servidor (`serve.py`) y abre el editor. O a mano, desde la carpeta del proyecto:
 
 ```
-python -m http.server 8765
+python serve.py
 ```
 
 y abrir http://localhost:8765/
@@ -21,7 +22,8 @@ contacto y anterior/siguiente). Las galerías de cada categoría las añaden sol
 
 ### Crear o editar una publicación
 
-1. Arranca el servidor local y abre http://localhost:8765/admin.html en **Chrome o Edge**.
+1. Doble clic en `editor.bat` (o `python serve.py` y abrir http://localhost:8765/admin.html) en **Chrome, Edge o
+   Brave** (en Brave hay que activar antes `brave://flags/#file-system-access-api`).
 2. Pulsa **Elegir carpeta de la web** y selecciona esta carpeta (`WebArtist`). Las siguientes veces basta con
    **Reconectar**.
 3. **+ Nueva publicación**, rellena los apartados y arrastra las imágenes. Puedes reordenarlas, elegir la portada,
@@ -29,7 +31,8 @@ contacto y anterior/siguiente). Las galerías de cada categoría las añaden sol
 4. **Guardar** (o Ctrl+S). El editor escribe `data/proyectos.json` y copia las imágenes a `proyectos/<slug>/`
    (reducidas a 2560 px de ancho si son más grandes, opcional).
 5. Marca **Borrador** para preparar una publicación sin que aparezca en las galerías.
-6. Haz commit y push para publicarla.
+6. **Publicar en la web ↑** hace commit y push de `data/` y `proyectos/` a GitHub; en 1-2 minutos se ve en la web.
+   Solo aparece con `serve.py` (no con `python -m http.server`) y usa las credenciales de git de este PC.
 
 ### Dónde está cada cosa
 
@@ -38,6 +41,7 @@ contacto y anterior/siguiente). Las galerías de cada categoría las añaden sol
 | `data/proyectos.json` | Datos de todas las publicaciones |
 | `proyectos/<slug>/` | Imágenes de cada publicación |
 | `proyecto.html` | Plantilla común de publicación |
+| `serve.py`, `editor.bat` | Servidor local con el botón Publicar, y lanzador de doble clic |
 | `publicaciones.js` | Pinta la plantilla y rellena las galerías; lista de categorías y email de contacto |
 | `admin.html`, `admin.js` | Editor local (solo funciona en tu PC; no está enlazado desde la web) |
 

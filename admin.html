@@ -20,6 +20,8 @@
     button.primary:hover { filter: brightness(1.1); }
     button.danger { border-color: var(--hot); color: var(--hot); }
     button.danger:hover { background: var(--hot); color: var(--on-accent); }
+    #publish.ready { border-color: var(--hot); color: var(--hot); }
+    #publish.ready:hover { background: var(--hot); color: var(--on-accent); }
     button:disabled { opacity: .4; cursor: default; background: transparent; color: var(--accent); }
     .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: calc(100vh - 56px); }
     aside { border-right: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); padding: 16px; }
@@ -77,7 +79,7 @@
     <h1>Conectar la carpeta de la web</h1>
     <p>El editor guarda las publicaciones y copia las imágenes directamente en la carpeta del proyecto de tu PC.</p>
     <ol>
-      <li>Abre esta página desde el servidor local (<code>http://localhost:8765/admin.html</code>) en Chrome o Edge.</li>
+      <li>Abre esta página desde el servidor local (<code>http://localhost:8765/admin.html</code>) en Chrome, Edge o Brave (en Brave, activa antes <code>brave://flags/#file-system-access-api</code>).</li>
       <li>Pulsa el botón y elige la carpeta <code>WebArtist</code> (la que contiene <code>index.html</code>).</li>
       <li>Acepta el permiso de edición que pide el navegador.</li>
     </ol>
@@ -148,6 +150,7 @@
     <button class="danger" id="delete" type="button">Eliminar</button>
     <a class="btn" id="view" target="_blank" rel="noopener">Ver publicación ↗</a>
     <button class="primary" id="save" type="button">Guardar</button>
+    <button id="publish" type="button" hidden title="Sube a la web (GitHub) todo lo guardado: commit + push de data/ y proyectos/">Publicar en la web ↑</button>
   </div>
 
   <datalist id="types"><option value="Proyecto personal"><option value="Encargo"><option value="Colaboración"><option value="Estudio"><option value="Producto"></datalist>
