@@ -41,7 +41,14 @@
       }
       section.prepend(frag);
       const count = document.querySelector('.count');
-      if (count) count.textContent = count.textContent.replace(/^\d+/, section.querySelectorAll('.artwork').length);
+      if (count) {
+        // Singular/plural según el total: «1 imagen», «2 imágenes».
+        const n = section.querySelectorAll('.artwork').length, PL = { imagen: 'imágenes', pieza: 'piezas' };
+        count.textContent = count.textContent.replace(/^\d+\s+(\S+)/, (_, w) => {
+          const s = Object.keys(PL).find((k) => k === w || PL[k] === w);
+          return `${n} ${s ? (n === 1 ? s : PL[s]) : w}`;
+        });
+      }
     }).catch(() => {});
   }
 
