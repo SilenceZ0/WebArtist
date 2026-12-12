@@ -339,6 +339,202 @@
           "tall": false
         }
       ]
+    },
+    {
+      "slug": "chinese-floor-substance-designer",
+      "title": "Chinese Floor - Substance Designer",
+      "category": "materials",
+      "date": "2026-12-12",
+      "year": "2026",
+      "type": "Proyecto personal",
+      "role": "Material Artist",
+      "summary": "Material procedural en substance designer de un suelo realista tileable",
+      "description": "Hello! this is my new project where I have sought to improve my ability to represent realistic floors, inspired by Asian floors (with 27 parameters exposed).\n\nThanks so much for u visit.",
+      "software": [
+        "Substance Designer",
+        "Marmoset Toolbag"
+      ],
+      "tags": [
+        "Materials",
+        "Enviroment",
+        "Procedurals"
+      ],
+      "specs": [],
+      "cover": 0,
+      "draft": false,
+      "media": [
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-plane-1.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-chinesefloordesign-1920-1080-plane.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-chinesefloordesign-1920-1080-tube.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1080
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-plane-2.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-plane-3.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-plane-7.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-tubo-1.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-plane-4.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-plane-8.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-plane-6.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-breackdown-1.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-breackdown-2.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-tubo-2.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-tubo-3.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-tubo-4.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-tubo-5.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-tubo-6.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-tubo-7.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/chinese-floor-substance-designer/ruben-ramos-tubo-8.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1920,
+          "h": 1920
+        }
+      ]
     }
   ]
 }
