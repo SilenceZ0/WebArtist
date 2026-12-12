@@ -10,8 +10,10 @@
 .shot a:not(.embed-out):hover, .shot a:not(.embed-out):focus-visible { border-color: var(--accent); box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 19%, transparent); }
 .shot a:not(.embed-out)::after, .embed::after {
   content: "[" counter(shot, decimal-leading-zero) "]"; position: absolute; top: 12px; right: 12px;
-  padding: 3px 5px; background: color-mix(in srgb, var(--bg) 85%, transparent); color: var(--accent); font-size: 10px; letter-spacing: .1em; pointer-events: none; z-index: 1;
+  padding: 3px 5px; background: color-mix(in srgb, var(--bg) 85%, transparent); color: var(--accent); font-size: 10px; letter-spacing: .1em; pointer-events: none; z-index: 12;
 }
+/* Renders y vídeos sin efectos: por encima de las scanlines de body::after (z-index 10) para verse tal cual. */
+.shot img, .embed iframe, .embed-play { position: relative; z-index: 11; filter: none; }
 .shot img { display: block; width: 100%; height: auto; background: var(--surface); }
 .shot figcaption { display: flex; justify-content: space-between; gap: 16px; padding: 10px 4px 0; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; text-shadow: none; }
 .shot figcaption::before { content: "> "; color: var(--accent); }
