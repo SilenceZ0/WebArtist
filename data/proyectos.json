@@ -732,6 +732,36 @@
           "h": 720
         }
       ]
+    },
+    {
+      "slug": "s-f-p",
+      "title": "S.F.P",
+      "category": "environments",
+      "date": "2026-12-12",
+      "year": "2026",
+      "type": "Proyecto personal",
+      "role": "",
+      "summary": "sci fi plastic realistic",
+      "description": "",
+      "software": [
+        "Blender",
+        "Cycles"
+      ],
+      "tags": [],
+      "specs": [],
+      "cover": 0,
+      "draft": false,
+      "media": [
+        {
+          "type": "image",
+          "src": "proyectos/s-f-p/igexport-c4wput-mobd.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1080,
+          "h": 607
+        }
+      ]
     }
   ]
 }
