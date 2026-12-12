@@ -88,3 +88,11 @@ footer a:hover { background: var(--accent); color: var(--on-accent); text-shadow
   .caption { inset: auto 4px 4px; padding: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { h1 span { animation: none; } .artwork { transition: none; } }
+/* Sección sin publicaciones todavía (lo añade publicaciones.js si no hay ninguna). */
+.gallery-empty {
+  grid-column: 1 / -1; margin: 0; padding: 48px 20px; border: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--muted); font-size: 11px; letter-spacing: .1em; text-align: center; text-transform: uppercase; text-shadow: none;
+}
+.gallery-empty span { color: var(--accent); animation: blink 1.2s steps(1) infinite; }
+.gallery .artwork ~ .gallery-empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .gallery-empty span { animation: none; } }

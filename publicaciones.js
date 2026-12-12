@@ -26,6 +26,13 @@
   /* ---------- Galerías ---------- */
   function gallery(section) {
     const cat = section.dataset.category, free = CATEGORIES[cat] && CATEGORIES[cat].free;
+    // Aviso de sección vacía: el CSS lo oculta en cuanto hay alguna publicación.
+    if (!section.querySelector('.gallery-empty')) {
+      const empty = document.createElement('p');
+      empty.className = 'gallery-empty';
+      empty.innerHTML = '&gt; Directorio vacío. Próximamente nuevas publicaciones<span>_</span>';
+      section.append(empty);
+    }
     load().then((all) => {
       const list = all.filter((p) => p.category === cat && !p.draft).sort(byDate);
       const frag = document.createDocumentFragment();
