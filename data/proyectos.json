@@ -581,6 +581,41 @@
           "tall": true
         }
       ]
+    },
+    {
+      "slug": "b",
+      "title": "B.",
+      "category": "lab",
+      "date": "2026-12-12",
+      "year": "2026",
+      "type": "Proyecto personal",
+      "role": "",
+      "summary": "",
+      "description": "",
+      "software": [
+        "Blender"
+      ],
+      "tags": [
+        "sci fi",
+        "spaceship",
+        "lighting",
+        "enviroment",
+        "hardsurface"
+      ],
+      "specs": [],
+      "cover": 0,
+      "draft": true,
+      "media": [
+        {
+          "type": "image",
+          "src": "proyectos/b/476759435-17942943257955376-8592141984770827363-n.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1080,
+          "h": 1364
+        }
+      ]
     }
   ]
 }
