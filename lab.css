@@ -1,0 +1,17 @@
+/* Lab: arte personal. Se carga después de environments.css.
+   Mosaico de alturas libres (cada imagen con su proporción) y borde discontinuo para marcarlo como zona experimental. */
+.gallery.lab { display: block; columns: 3 280px; column-gap: 14px; }
+.gallery.lab .artwork { aspect-ratio: auto; break-inside: avoid; margin-bottom: 14px; border-style: dashed; }
+.gallery.lab .artwork img { height: auto; object-fit: initial; filter: none; }
+.gallery.lab .badge { background: var(--hot); }
+
+.lab-empty {
+  column-span: all; margin: 0; padding: 48px 20px; border: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--muted); font-size: 11px; letter-spacing: .1em; text-align: center; text-transform: uppercase; text-shadow: none;
+}
+.lab-empty span { color: var(--accent); animation: blink 1.2s steps(1) infinite; }
+.gallery.lab .artwork ~ .lab-empty { display: none; }
+
+@media (min-width: 1800px) { .gallery.lab { columns: 4 280px; } }
+@media (max-width: 650px) { .gallery.lab { columns: 2; column-gap: 8px; } .gallery.lab .artwork { margin-bottom: 8px; } }
+@media (prefers-reduced-motion: reduce) { .lab-empty span { animation: none; } }

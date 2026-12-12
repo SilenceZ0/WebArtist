@@ -11,6 +11,8 @@
     personajes: { name: 'Personajes', page: 'personajes.html', code: 'CHR' },
     minis: { name: 'Minis', page: 'minis.html', code: 'MIN' },
     'impresion-3d': { name: 'Impresión 3D', page: 'impresion-3d.html', code: '3DP' },
+    // Arte personal: sin ficha obligatoria ni llamada a contratar. El campo «Tipo» sirve de etiqueta (WIP, Boceto, Experimento…).
+    lab: { name: 'Lab', page: 'lab.html', code: 'LAB', free: true },
   };
   window.RR_PUB = { SITE, CATEGORIES };
 
@@ -23,7 +25,7 @@
 
   /* ---------- Galerías ---------- */
   function gallery(section) {
-    const cat = section.dataset.category;
+    const cat = section.dataset.category, free = CATEGORIES[cat] && CATEGORIES[cat].free;
     load().then((all) => {
       const list = all.filter((p) => p.category === cat && !p.draft).sort(byDate);
       const frag = document.createDocumentFragment();
@@ -34,7 +36,7 @@
         a.href = 'proyecto.html?p=' + encodeURIComponent(p.slug);
         a.innerHTML =
           (cv ? `<img src="${esc(cv.src)}" alt="${esc(cv.alt || p.title)}"${cv.w ? ` width="${cv.w}" height="${cv.h}"` : ''}>` : '') +
-          `<span class="badge">Portfolio</span><span class="caption"><strong>${esc(p.title)}</strong><small>${esc(SITE.author)}${p.year ? ' · ' + esc(p.year) : ''}</small></span>`;
+          `<span class="badge">${free ? esc(p.type && p.type !== 'Proyecto personal' ? p.type : 'Lab') : 'Portfolio'}</span><span class="caption"><strong>${esc(p.title)}</strong><small>${esc(SITE.author)}${p.year ? ' · ' + esc(p.year) : ''}</small></span>`;
         frag.append(a);
       }
       section.prepend(frag);
@@ -74,7 +76,11 @@
 
       const paras = String(p.description || '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean).map((t) => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('');
       const chips = (arr, cls = '') => (arr && arr.length ? `<ul class="chips${cls}">${arr.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
-      const specs = [['Categoría', cat.name], ['Año', p.year], ['Tipo', p.type], ...(p.specs || []).map((s) => [s.label, s.value]), ['Imágenes', images(p).length]]
+      // En el Lab la ficha es opcional: solo lo que se haya rellenado, sin categoría ni recuento.
+      const specRows = cat.free
+        ? [['Año', p.year], ['Tipo', p.type], ...(p.specs || []).map((s) => [s.label, s.value])]
+        : [['Categoría', cat.name], ['Año', p.year], ['Tipo', p.type], ...(p.specs || []).map((s) => [s.label, s.value]), ['Imágenes', images(p).length]];
+      const specs = specRows
         .filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
       const mail = `mailto:${SITE.email}?subject=${encodeURIComponent('Proyecto: ' + p.title)}`;
 
@@ -83,14 +89,14 @@
         <div class="project">
           <ol class="shots" aria-label="Imágenes del proyecto">${shots}</ol>
           <aside class="sheet" aria-label="Información del proyecto">
-            <p class="kicker">${esc(cat.name)} / ${num}</p>
+            <p class="kicker">${esc(cat.name)} / ${num}${cat.free ? ' · Arte personal' : ''}</p>
             <h1>${esc(p.title)}<span>_</span></h1>
             <p class="author">${esc(SITE.author)}${p.role ? `<small>${esc(p.role)}</small>` : ''}</p>
             ${paras ? `<div class="desc">${paras}</div>` : ''}
             ${p.software && p.software.length ? `<section class="block"><h2>Software</h2>${chips(p.software, ' tools')}</section>` : ''}
-            <section class="block"><h2>Ficha</h2><dl class="specs">${specs}</dl></section>
+            ${specs ? `<section class="block"><h2>Ficha</h2><dl class="specs">${specs}</dl></section>` : ''}
             ${p.tags && p.tags.length ? `<section class="block"><h2>Tags</h2>${chips(p.tags)}</section>` : ''}
-            <a class="cta" href="${mail}">&gt; Contactar sobre este proyecto</a>
+            ${cat.free ? '' : `<a class="cta" href="${mail}">&gt; Contactar sobre este proyecto</a>`}
             <nav class="pager" aria-label="Otros proyectos">
               ${prev ? `<a href="proyecto.html?p=${encodeURIComponent(prev.slug)}">← Anterior</a>` : '<span>← Anterior</span>'}
               ${next ? `<a href="proyecto.html?p=${encodeURIComponent(next.slug)}">Siguiente →</a>` : '<span>Siguiente →</span>'}
