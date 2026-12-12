@@ -676,6 +676,62 @@
           "h": 1440
         }
       ]
+    },
+    {
+      "slug": "w-3d-coat",
+      "title": "W.3D.Coat",
+      "category": "lab",
+      "date": "2026-12-12",
+      "year": "2026",
+      "type": "Proyecto personal",
+      "role": "",
+      "summary": "weapon, 3dcoat, hardsurface, voxel",
+      "description": "",
+      "software": [
+        "3D Coat"
+      ],
+      "tags": [],
+      "specs": [],
+      "cover": 0,
+      "draft": false,
+      "media": [
+        {
+          "type": "image",
+          "src": "proyectos/w-3d-coat/649218815-17951329002098772-371451549193801965-n.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 720,
+          "h": 720
+        },
+        {
+          "type": "image",
+          "src": "proyectos/w-3d-coat/659583837-18580379635026172-3617321762249642068-n.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 720,
+          "h": 720
+        },
+        {
+          "type": "image",
+          "src": "proyectos/w-3d-coat/655766496-18115376452735809-4962107402175945351-n.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 720,
+          "h": 720
+        },
+        {
+          "type": "image",
+          "src": "proyectos/w-3d-coat/660878206-18461386915100980-1002043179191017322-n.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 720,
+          "h": 720
+        }
+      ]
     }
   ]
 }
