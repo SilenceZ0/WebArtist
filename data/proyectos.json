@@ -535,6 +535,52 @@
           "h": 1920
         }
       ]
+    },
+    {
+      "slug": "the-last-arrival",
+      "title": "The Last Arrival",
+      "category": "lab",
+      "date": "2026-12-12",
+      "year": "2026",
+      "type": "Proyecto personal",
+      "role": "Creative",
+      "summary": "Blender design spaceship hangar photoshop",
+      "description": "",
+      "software": [
+        "Blender",
+        "Photoshop"
+      ],
+      "tags": [],
+      "specs": [],
+      "cover": 0,
+      "draft": true,
+      "media": [
+        {
+          "type": "image",
+          "src": "proyectos/the-last-arrival/ruben-ramos-tremendonormal.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1080,
+          "h": 1920
+        },
+        {
+          "type": "image",
+          "src": "proyectos/the-last-arrival/ruben-ramos-process.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 853,
+          "h": 939
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=rKo8Y5cG81Y",
+          "caption": "",
+          "note": "Vídeo",
+          "tall": true
+        }
+      ]
     }
   ]
 }
