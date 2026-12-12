@@ -553,7 +553,7 @@
       "tags": [],
       "specs": [],
       "cover": 0,
-      "draft": true,
+      "draft": false,
       "media": [
         {
           "type": "image",
@@ -604,7 +604,7 @@
       ],
       "specs": [],
       "cover": 0,
-      "draft": true,
+      "draft": false,
       "media": [
         {
           "type": "image",
