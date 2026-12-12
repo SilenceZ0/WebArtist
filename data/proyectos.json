@@ -616,6 +616,66 @@
           "h": 1364
         }
       ]
+    },
+    {
+      "slug": "r-l-e",
+      "title": "R.L.E",
+      "category": "lab",
+      "date": "2026-12-12",
+      "year": "2026",
+      "type": "Proyecto personal",
+      "role": "",
+      "summary": "room lighting experiments",
+      "description": "",
+      "software": [
+        "Blender",
+        "Cycles"
+      ],
+      "tags": [
+        "Lighting",
+        "Enviroment"
+      ],
+      "specs": [],
+      "cover": 0,
+      "draft": false,
+      "media": [
+        {
+          "type": "image",
+          "src": "proyectos/r-l-e/655437402-18086832376982057-6259550266929295992-n.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1440,
+          "h": 1440
+        },
+        {
+          "type": "image",
+          "src": "proyectos/r-l-e/650277841-17944894920137286-8870074833197773787-n.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1440,
+          "h": 1440
+        },
+        {
+          "type": "image",
+          "src": "proyectos/r-l-e/655980428-18118476385713684-3840945107650659648-n.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1440,
+          "h": 1440
+        },
+        {
+          "type": "image",
+          "src": "proyectos/r-l-e/658165312-18110559856805677-7482142452631443075-n.jpg",
+          "alt": "",
+          "caption": "",
+          "note": "",
+          "w": 1440,
+          "h": 1440
+        }
+      ]
     }
   ]
 }
